@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Stream",
+    "color": "#8ae7ff",
+    "help": "How busy the steps stay across the whole chapter."
+  },
+  {
+    "name": "Voltage",
+    "color": "#ffce82",
+    "help": "How dense the fastest short burst of steps gets."
+  },
+  {
+    "name": "Air",
+    "color": "#88efc1",
+    "help": "How often a heavy accent calls for a two-foot jump."
+  },
+  {
+    "name": "Freeze",
+    "color": "#c1b3ff",
+    "help": "How much time the dancer spends holding a step."
+  },
+  {
+    "name": "Chaos",
+    "color": "#ff9d88",
+    "help": "How often unexpected accents, subdivisions and rests disrupt the pulse."
+  }
+]

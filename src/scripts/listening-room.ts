@@ -1,4 +1,4 @@
-export {};
+import { setupRadar } from "./groove-radar";
 const audio = document.querySelector<HTMLAudioElement>("#track")!;
 const wave = document.querySelector<HTMLCanvasElement>("#wave")!;
 const ctx = wave.getContext("2d")!;
@@ -7,6 +7,7 @@ const loop = document.querySelector<HTMLButtonElement>("#loop")!;
 const position = document.querySelector("#pos")!;
 const error = document.querySelector("#err")!;
 const chapters = Array.from(document.querySelectorAll<HTMLButtonElement>(".cue"));
+const showChapter = setupRadar(chapters);
 const starts = chapters.map((button) => Number(button.dataset.start));
 const duration = Number(wave.dataset.duration);
 const peaks: number[] = JSON.parse(wave.dataset.peaks!);
@@ -20,6 +21,7 @@ function draw() {
   if (index !== current || !chapters[current].hasAttribute("aria-current")) {
     chapters[current].removeAttribute("aria-current");
     current = index;
+    showChapter(current);
     chapters[current].setAttribute("aria-current", "true");
   }
   const stamp = Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2, "0");
@@ -92,7 +94,7 @@ document.querySelector<HTMLButtonElement>("#next")!.onclick = () => go(current +
 document.querySelector<HTMLButtonElement>("#prev")!.onclick = () =>
   go(audio.currentTime - starts[current] > 3 ? current : Math.max(0, current - 1));
 chapters.forEach((button, i) => {
-  button.onclick = () => go(i);
+  button.onclick = () => seek(starts[i]);
 });
 loop.onclick = () => {
   repeat = !repeat;
@@ -153,7 +155,7 @@ function jumpToChapter() {
   if (timestamp) return seek(Number(timestamp[1]));
   const i = chapters.findIndex(
     (button) =>
-      button.querySelector(".name")!.textContent!.toLowerCase().replaceAll(" ", "-") ===
+      button.querySelector(".cue-name")!.textContent!.toLowerCase().replaceAll(" ", "-") ===
       location.hash.slice(1),
   );
   if (i >= 0) seek(starts[i]);

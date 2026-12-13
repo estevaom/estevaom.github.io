@@ -11,14 +11,102 @@
     "duration": 337.428571,
     "format": "48 kHz / 320 kbps",
     "chapters": [
-      { "name": "Penumbra", "start": 0 },
-      { "name": "Gravity well", "start": 40 },
-      { "name": "The signal", "start": 80 },
-      { "name": "Totality", "start": 140 },
-      { "name": "Under the ice", "start": 160 },
-      { "name": "Perijove", "start": 228.571429 },
-      { "name": "Fracture", "start": 262.857143 },
-      { "name": "Afterglow", "start": 314.285714 }
+      {
+        "name": "Penumbra",
+        "start": 0,
+        "scores": [
+          19,
+          36,
+          9,
+          76,
+          27
+        ],
+        "note": "Hold the first bell notes. A little five-hit pattern slips in halfway through, just before the kick makes its entrance."
+      },
+      {
+        "name": "Gravity well",
+        "start": 40,
+        "scores": [
+          52,
+          72,
+          84,
+          40,
+          49
+        ],
+        "note": "Land on the big half-time hits with both feet. The snare rolls speed up at the turnaround, then the steps fall back into place."
+      },
+      {
+        "name": "The signal",
+        "start": 80,
+        "scores": [
+          81,
+          91,
+          54,
+          47,
+          71
+        ],
+        "note": "Broken sixteenths run underneath the bowed melody. Follow the high notes for the bursts, then hold through the long replies."
+      },
+      {
+        "name": "Totality",
+        "start": 140,
+        "scores": [
+          12,
+          21,
+          0,
+          100,
+          18
+        ],
+        "note": "Eight bars without drums or bass. Keep one foot planted under the long notes and let the other follow the bells."
+      },
+      {
+        "name": "Under the ice",
+        "start": 160,
+        "scores": [
+          79,
+          94,
+          71,
+          42,
+          82
+        ],
+        "note": "The pulse jumps from 96 to 112 BPM. Half-time gives way to a flurry of sixteenths, then the floor drops away again."
+      },
+      {
+        "name": "Perijove",
+        "start": 228.571429,
+        "scores": [
+          100,
+          97,
+          96,
+          30,
+          52
+        ],
+        "note": "Double-picked notes keep both feet moving. The kick lands on a much straighter pulse, so the pace is relentless but the landings are clear."
+      },
+      {
+        "name": "Fracture",
+        "start": 262.857143,
+        "scores": [
+          87,
+          100,
+          73,
+          28,
+          100
+        ],
+        "note": "The bells keep counting in four. The drums split into 7 + 9, then 5 + 5 + 6 eighths. At 4:40 the beat vanishes and the five notes take over."
+      },
+      {
+        "name": "Afterglow",
+        "start": 314.285714,
+        "scores": [
+          13,
+          26,
+          0,
+          96,
+          9
+        ],
+        "note": "One last run of quiet notes, then a long hold on F♯. Release as the final echoes fade."
+      }
     ]
   }
 ]
