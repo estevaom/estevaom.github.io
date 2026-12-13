@@ -1,5 +1,91 @@
 [
   {
+    "slug": "the-hundredth-hour",
+    "title": "The Hundredth Hour",
+    "accent": "Hour",
+    "key": "F♯ minor",
+    "tempo": "172 BPM",
+    "edition": "Overture",
+    "description": "What would you do with a hundred hours in a day? Five bell notes start the clock on a six-track journey.",
+    "artwork": "A hundred illuminated clock marks hang above a dark ridge as stars trail across a turquoise sky.",
+    "duration": 58.604646,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "First light",
+        "scores": [
+          16,
+          26,
+          0,
+          73,
+          18
+        ],
+        "note": "Count the five bells slowly. The clock is already running at 172, but you can still feel it in half-time.",
+        "start": 0.0
+      },
+      {
+        "name": "Second hand",
+        "scores": [
+          43,
+          57,
+          34,
+          40,
+          32
+        ],
+        "note": "Step on the kick and wait for the single snare in the middle of each bar. The little roll at the end is your cue.",
+        "start": 5.581395
+      },
+      {
+        "name": "Overtime",
+        "scores": [
+          86,
+          88,
+          49,
+          62,
+          65
+        ],
+        "note": "The bells start trading sixteenths across the stereo field. Let the quiet gaps tell you when to change feet.",
+        "start": 11.162791
+      },
+      {
+        "name": "Borrowed time",
+        "scores": [
+          23,
+          47,
+          12,
+          86,
+          26
+        ],
+        "note": "Hold the low note as the drums fall away. The snare picks you up one bar before the return.",
+        "start": 27.906977
+      },
+      {
+        "name": "Hour one",
+        "scores": [
+          100,
+          95,
+          67,
+          29,
+          74
+        ],
+        "note": "The gaps between the picked notes close. Keep alternating all the way through the last snare roll.",
+        "start": 33.488372
+      },
+      {
+        "name": "Still awake",
+        "scores": [
+          21,
+          38,
+          10,
+          81,
+          15
+        ],
+        "note": "One final kick, then the five bells return. Keep your weight on the last note until the echo runs out.",
+        "start": 50.232558
+      }
+    ]
+  },
+  {
     "slug": "no-dawn-on-europa",
     "title": "No Dawn on Europa",
     "accent": "on Europa",
@@ -106,6 +192,434 @@
           9
         ],
         "note": "One last run of quiet notes, then a long hold on F♯. Release as the final echoes fade."
+      }
+    ]
+  },
+  {
+    "slug": "event-horizon",
+    "title": "Event Horizon",
+    "accent": "Horizon",
+    "key": "F♯ minor",
+    "tempo": "152 BPM",
+    "edition": "Orbital descent",
+    "description": "A five-note transmission drops through a 152 BPM break. The bass pulls against it until the rhythm folds in on itself.",
+    "artwork": "A thin orange accretion disk bends around a black sphere in a wine-red star field.",
+    "duration": 157.578937,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "Redshift",
+        "scores": [
+          25,
+          39,
+          9,
+          71,
+          32
+        ],
+        "note": "A short wooden tick wanders across the bells. Count three, three, four, three, three before the first kick.",
+        "start": 0
+      },
+      {
+        "name": "Capture",
+        "scores": [
+          56,
+          74,
+          63,
+          41,
+          52
+        ],
+        "note": "Put one foot on the long bass note. Catch the metallic answer just before the snare.",
+        "start": 12.631579
+      },
+      {
+        "name": "Light cone",
+        "scores": [
+          87,
+          95,
+          61,
+          30,
+          77
+        ],
+        "note": "The bass splits into two rough edges. Run through the snare accents while a low bowed line comes up between them.",
+        "start": 25.263158
+      },
+      {
+        "name": "Tidal shear",
+        "scores": [
+          78,
+          96,
+          68,
+          25,
+          98
+        ],
+        "note": "The kick and bass agree with each other and very little else. Follow their short groups across the bar line.",
+        "start": 50.526316
+      },
+      {
+        "name": "Blind spot",
+        "scores": [
+          18,
+          35,
+          0,
+          92,
+          25
+        ],
+        "note": "The drums disappear. Let the high echo cross the room twice before moving to the next hold.",
+        "start": 63.157895
+      },
+      {
+        "name": "Infall",
+        "scores": [
+          89,
+          98,
+          73,
+          36,
+          84
+        ],
+        "note": "The snare winds tighter each bar. A gap opens just before the break comes back at full weight.",
+        "start": 75.789474
+      },
+      {
+        "name": "Singularity",
+        "scores": [
+          96,
+          100,
+          78,
+          21,
+          93
+        ],
+        "note": "Six quick notes spin across four steps. Catch the high bell with your free foot, then land on the next low strike.",
+        "start": 113.684211
+      },
+      {
+        "name": "Last ping",
+        "scores": [
+          32,
+          54,
+          24,
+          74,
+          31
+        ],
+        "note": "One last half-time pulse brings the opening notes back into focus. Listen for the distant reply after the kick stops.",
+        "start": 138.947368
+      }
+    ]
+  },
+  {
+    "slug": "cathedral-of-silence",
+    "title": "Cathedral of Silence",
+    "accent": "of Silence",
+    "key": "F♯ minor",
+    "tempo": "72 BPM",
+    "edition": "Nocturne",
+    "description": "An instrumental nocturne for glass bells, low pipes and a bowed duet. The opening phrase takes twice as long to cross the room.",
+    "artwork": "A pale violet moon floats between rows of black spires reflected in a perfectly still lake.",
+    "duration": 196.666667,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "Threshold",
+        "scores": [
+          8,
+          15,
+          0,
+          94,
+          17
+        ],
+        "note": "Follow the first three notes of the theme. The last two arrive a whole bar later than your feet expect.",
+        "start": 0
+      },
+      {
+        "name": "The nave",
+        "scores": [
+          32,
+          46,
+          7,
+          88,
+          35
+        ],
+        "note": "The lower string rises while the bells descend. Keep one foot down and use the other for the little harp notes.",
+        "start": 26.666667
+      },
+      {
+        "name": "Votive",
+        "scores": [
+          46,
+          63,
+          18,
+          96,
+          45
+        ],
+        "note": "A deep bronze strike marks the beginning of the phrase. Let the quicker glass notes circle the long pedal tone.",
+        "start": 53.333333
+      },
+      {
+        "name": "Still water",
+        "scores": [
+          11,
+          21,
+          0,
+          100,
+          14
+        ],
+        "note": "Hold through the entire bowed reply. The only thing crossing the floor now is the echo.",
+        "start": 80.0
+      },
+      {
+        "name": "Rose window",
+        "scores": [
+          37,
+          58,
+          12,
+          91,
+          32
+        ],
+        "note": "The pipes come back beneath the duet. Shift your weight only when the harmony changes.",
+        "start": 106.666667
+      },
+      {
+        "name": "Glass rain",
+        "scores": [
+          64,
+          77,
+          15,
+          88,
+          58
+        ],
+        "note": "A thread of tiny bells slips between the long notes. Tap the bright accents over a sustained hold.",
+        "start": 133.333333
+      },
+      {
+        "name": "Benediction",
+        "scores": [
+          13,
+          25,
+          0,
+          98,
+          21
+        ],
+        "note": "Follow the familiar five notes down to F♯. The last low C♯ keeps ringing after the room goes dark.",
+        "start": 160.0
+      }
+    ]
+  },
+  {
+    "slug": "escape-velocity",
+    "title": "Escape Velocity",
+    "accent": "Velocity",
+    "key": "A major",
+    "tempo": "136 BPM",
+    "edition": "Ascent",
+    "description": "A rising lead and an offbeat bass line lift the theme into A major. After a false summit, the pulse rises again.",
+    "artwork": "Cyan and orange trails climb from the curved blue edge of a planet toward a brilliant point of light.",
+    "duration": 189.529417,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "Ignition",
+        "scores": [
+          47,
+          61,
+          20,
+          51,
+          34
+        ],
+        "note": "The bright upper notes start moving before the kick joins them. Count four bars, then take the downbeat.",
+        "start": 0
+      },
+      {
+        "name": "Updraft",
+        "scores": [
+          76,
+          86,
+          75,
+          26,
+          47
+        ],
+        "note": "Meet the kick on every beat and let the bass answer halfway between. The lead keeps climbing by one more step.",
+        "start": 14.117647
+      },
+      {
+        "name": "Slingshot",
+        "scores": [
+          88,
+          93,
+          94,
+          19,
+          68
+        ],
+        "note": "Jump on the paired accents, then turn as the low notes pull ahead of the next beat.",
+        "start": 28.235294
+      },
+      {
+        "name": "Blue hour",
+        "scores": [
+          30,
+          45,
+          6,
+          87,
+          24
+        ],
+        "note": "The bass lets go. Hold the long top note while the harp draws the shape of the next climb.",
+        "start": 56.470588
+      },
+      {
+        "name": "Countdown",
+        "scores": [
+          73,
+          97,
+          61,
+          43,
+          66
+        ],
+        "note": "The snare starts in pairs and ends in a roll. Leave the end of the eighth bar open for the landing.",
+        "start": 70.588235
+      },
+      {
+        "name": "Liftoff",
+        "scores": [
+          92,
+          97,
+          100,
+          20,
+          58
+        ],
+        "note": "Both feet land with the kick. The extra high notes between landings make the same melody feel twice as fast.",
+        "start": 84.705882
+      },
+      {
+        "name": "False summit",
+        "scores": [
+          67,
+          94,
+          58,
+          46,
+          79
+        ],
+        "note": "The beat falls to half-time underneath the bells. Wait for the climb from C♯ to G♯ before jumping again.",
+        "start": 112.941176
+      },
+      {
+        "name": "Free flight",
+        "scores": [
+          96,
+          99,
+          100,
+          17,
+          66
+        ],
+        "note": "The answering strings have caught up with the lead. Take the last two jumps wide and settle into the final A major chord.",
+        "start": 141.176471
+      }
+    ]
+  },
+  {
+    "slug": "the-last-star",
+    "title": "The Last Star",
+    "accent": "Star",
+    "key": "F♯ minor → major",
+    "tempo": "86 → 172 → 86 BPM",
+    "edition": "Finale",
+    "description": "Five previous worlds return in a single movement. The clock comes home at half speed and the final chord changes one note.",
+    "artwork": "Five golden rays burn through a rose and indigo nebula over a shadowed mountain range.",
+    "duration": 275.863063,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "The clock",
+        "scores": [
+          45,
+          72,
+          35,
+          79,
+          43
+        ],
+        "note": "The first melody returns stretched out across the silence. Take the first steps slowly, then let the half-time snare find you.",
+        "start": 0
+      },
+      {
+        "name": "Europa",
+        "scores": [
+          81,
+          96,
+          78,
+          45,
+          95
+        ],
+        "note": "The glass notes are back at 112. They start in the clear, then the drums pull into the uneven groups from Fracture.",
+        "start": 44.651163
+      },
+      {
+        "name": "The fall",
+        "scores": [
+          94,
+          100,
+          74,
+          17,
+          94
+        ],
+        "note": "The metallic call from Event Horizon returns at 152. Cut across the bass hits, then catch the six-note run before the silence.",
+        "start": 78.936877
+      },
+      {
+        "name": "Sanctuary",
+        "scores": [
+          44,
+          73,
+          14,
+          100,
+          45
+        ],
+        "note": "Let the pipes slow you to 72. Hold the rising lower voice as the bells begin to rain again.",
+        "start": 104.200035
+      },
+      {
+        "name": "To orbit",
+        "scores": [
+          90,
+          98,
+          100,
+          28,
+          74
+        ],
+        "note": "A snare roll lifts the room into the 136 BPM flight theme. Jump on the downbeat and answer on the offbeat.",
+        "start": 157.533368
+      },
+      {
+        "name": "Overdrive",
+        "scores": [
+          100,
+          99,
+          82,
+          38,
+          99
+        ],
+        "note": "The clock reaches 172 again. Follow the first five notes through the shifting kicks, then take the climbing line from Escape Velocity.",
+        "start": 199.886309
+      },
+      {
+        "name": "Supernova",
+        "scores": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "note": "The opening bells, the bowed reply and the falling metal phrase collide. Hold the low line as long as you dare. The last jump lands in silence.",
+        "start": 233.374682
+      },
+      {
+        "name": "One more day",
+        "scores": [
+          17,
+          35,
+          0,
+          96,
+          19
+        ],
+        "note": "At 86 BPM the clock finally slows down. Listen for an A♯ in the last chord. The same sky looks different in major.",
+        "start": 244.537472
       }
     ]
   }

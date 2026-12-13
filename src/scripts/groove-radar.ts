@@ -79,6 +79,7 @@ function buildChart() {
   let rendered: number[] | undefined;
   function polygon(values: number[]) {
     rendered = values;
+    if (!grid.isConnected) return;
     const shape = points(values);
     for (const selector of ["#shape", "#aura"]) element(selector).setAttribute("points", shape);
     vertices.forEach(({ axis, dot }, i) => {

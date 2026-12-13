@@ -1,12 +1,13 @@
 ---
-import axes from "../../../data/radar-axes.json";
+import album from "../../../data/album.json";
+import TrackPlayer from "../../components/TrackPlayer.astro";
 import profile from "../../../data/profile.json";
 import tracks from "../../../data/listening-room.json";
 import "../../styles/listening-room.css";
 
 export function getStaticPaths() {
   return [
-    { params: { track: undefined }, props: { index: tracks.length - 1 } },
+    { params: { track: undefined }, props: { index: 0 } },
     ...tracks.map(({ slug }, index) => ({ params: { track: slug }, props: { index } })),
   ];
 }
@@ -15,11 +16,14 @@ const { index } = Astro.props;
 const song = tracks[index];
 const number = (n: number) => String(n + 1).padStart(2, "0");
 const stamp = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-const title = song.title + " · Listening Room · " + profile.shortName;
-const url = new URL("/listening-room/" + song.slug + "/", Astro.site);
+const isAlbum = !Astro.params.track;
+const length = tracks.reduce((sum, t) => sum + t.duration, 0);
+const description = isAlbum ? album.description : song.description;
+const title = (isAlbum ? album.title + " EP" : song.title) + " · Listening Room · " + profile.shortName;
+const url = new URL(Astro.url.pathname, Astro.site);
 const cover = "/music/" + song.slug + ".jpg";
 const mp3 = "/music/" + song.slug + ".mp3";
-const peaks = (await import(`../../../data/${song.slug}.peaks.json`)).default as number[];
+
 ---
 <!doctype html>
 <html lang="en">
@@ -27,25 +31,31 @@ const peaks = (await import(`../../../data/${song.slug}.peaks.json`)).default as
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={song.description} />
+    <meta name="description" content={description} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#080f16" />
-    <meta property="og:type" content="music.song" />
+    <meta property="og:type" content={isAlbum ? "music.album" : "music.song"} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={song.description} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL(cover, Astro.site)} />
     <meta property="og:image:alt" content={song.artwork} />
-    <meta property="og:audio" content={new URL(mp3, Astro.site)} />
-    <meta property="og:audio:type" content="audio/mpeg" />
-    <meta property="music:duration" content={Math.round(song.duration).toString()} />
+    {isAlbum ? tracks.map(t => (
+      <meta property="music:song" content={new URL("/listening-room/" + t.slug + "/", Astro.site)} />
+    )) : (
+      <>
+        <meta property="og:audio" content={new URL(mp3, Astro.site)} />
+        <meta property="og:audio:type" content="audio/mpeg" />
+        <meta property="music:duration" content={Math.round(song.duration).toString()} />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <main>
       <header>
-        <div class="brand"><i class="eclipse"></i>Listening Room <span>/</span> {number(index)}</div>
+        <div class="brand"><i class="eclipse"></i>Listening Room <span>/</span> <span id="track-number">{number(index)}</span></div>
         <div class="actions">
           <button id="copy" hidden>
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -62,99 +72,32 @@ const peaks = (await import(`../../../data/${song.slug}.peaks.json`)).default as
         </div>
       </header>
       <input id="share-url" aria-label="Track link" value={url.href} readonly hidden />
-      <div class="columns">
-        <div class="left">
-        <div class="line topline" hidden><span class="eyebrow" id="viewname">Groove Radar</span><div id="status"><span id="pinned" hidden></span><button id="view" class="view iconButton">Show cover</button></div></div>
-        <div class="visual"><img id="cover" alt={song.artwork} src={cover} fetchpriority="high" /><div class="shade" hidden></div>
-        <svg id="radar" style="display:none" viewBox="0 0 520 520" role="img" aria-label="Chapter ratings">
-        <defs>
-        <linearGradient id="edge" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#8ae7ff"/><stop offset=".47" stop-color="#e0fcff"/><stop offset="1" stop-color="#ffa890"/></linearGradient>
-        <linearGradient id="body" x1=".1" x2=".8" y2="1"><stop stop-color="#3dd2ff" stop-opacity=".48"/><stop offset=".56" stop-color="#54a4fb" stop-opacity=".25"/><stop offset="1" stop-color="#ff7d63" stop-opacity=".5"/></linearGradient>
-        <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-        </defs>
-        <g id="grid"></g>
-        <polygon id="ghost" fill="none" stroke="#ffb38c" stroke-width="2.1" stroke-dasharray="6 5" visibility="hidden"/>
-        <polygon id="aura" fill="none" stroke="#5ad0ff" stroke-width="6" opacity=".7" filter="url(#halo)"/>
-        <polygon id="shape" stroke="url(#edge)" fill="url(#body)" stroke-width="2.7" stroke-linejoin="round"/>
-        <g id="dots"></g><g id="labels"></g>
-        </svg></div>
-        <div class="about" hidden>
-        <div class="caption"><h2><span id="chapterNum"></span>{" "}<span id="chapterName"></span></h2>
-        <button class="iconButton" id="pin" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M8 3h9v9l-3-1-4 4-6-6 4-4zM7 12l-5 6"/></svg><span>Pin to compare</span></button></div>
-        <p id="note"></p></div>
+      <section class="album" aria-label="EP">
+        <div class="album-heading">
+          <a href="/listening-room/">{album.title} <span>{album.format}</span></a>
+          <span class="runtime">{tracks.length} tracks &nbsp; · &nbsp; {stamp(Math.round(length))}</span>
         </div>
-        <section class="right" aria-labelledby="title">
-          <div class="title">
-            <div class="line eyebrow">
-              <span class="sky">{song.edition}</span>
-              <span class="muted">{song.key}</span>
-            </div>
-            <h1 id="title">{song.title.slice(0, song.title.length - song.accent.length)}<span>{song.accent}</span></h1>
-            <div class="meta">{song.tempo} &nbsp; · &nbsp; {stamp(song.duration)} &nbsp; · &nbsp; Stereo</div>
-          </div>
-          <audio id="track" controls preload="metadata" src={mp3}></audio>
-          <div id="player" hidden>
-            <div class="listen">
-              <canvas id="wave" role="slider" aria-label="Track position" aria-valuemin="0"
-                aria-valuemax={Math.floor(song.duration)} aria-valuenow="0" tabindex="0"
-                data-duration={song.duration} data-peaks={JSON.stringify(peaks)}></canvas>
-              <div class="line time"><span id="pos" class="time">0:00</span><span class="time">{stamp(song.duration)}</span></div>
-              <div class="transport">
-                <div class="controls">
-                  <button id="prev" class="skip" aria-label="Previous section">
-                    <svg width="19" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M1 2h3v16H1zM5 10l13-8v16z"/></svg>
-                  </button>
-                  <button id="play" aria-label="Play">
-                    <svg width="23" height="23" viewBox="0 0 20 20" fill="currentColor"><path d="M5 2v16l13-8z"/></svg>
-                  </button>
-                  <button id="next" class="skip" aria-label="Next section">
-                    <svg width="19" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M16 2h3v16h-3zM15 10L2 2v16z"/></svg>
-                  </button>
-                </div>
-                <button id="loop" class="iconButton" aria-pressed="false">
-                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M2 10V7q0-3 3-3h12m-3-3 3 3-3 3M18 10v3q0 3-3 3H3m3-3-3 3 3 3"/>
-                  </svg>
-                  Loop section
-                </button>
-              </div>
-              <div id="err" role="alert"></div>
-            </div>
-            <div class="matrix">
-              <div class="entry head">
-                <span class="eyebrow muted">Chapter</span>
-                {axes.map(axis => (
-                  <button style={{"--tint": axis.color}} title={axis.help} aria-pressed="false">{axis.name}</button>
-                ))}
-              </div>
-              {song.chapters.map((chapter, i) => (
-                <button class="cue entry" data-start={chapter.start} data-note={chapter.note}
-                  aria-label={[chapter.name, stamp(chapter.start), ...chapter.scores.map((v,j) => axes[j].name + " " + v)].join(", ")}>
-                  <span class="name">
-                    <span class="idx">{number(i)}</span>
-                    <span class="cue-name">{chapter.name}</span>
-                    <time>{stamp(chapter.start)}</time>
-                  </span>
-                  {chapter.scores.map((score,j) => (
-                    <span class:list={["metric", {full: score === 100}]} data-axis={j}
-                      style={{"--tint": axes[j].color, "--v": score+"%"}}>{score}<i></i></span>
-                  ))}
-                </button>
-              ))}
-              <p id="hint" aria-live="polite">Estimated dance ratings out of 100. Select a chapter to cue it or a column heading to explore that rating.</p>
-            </div>
-          </div>
-        </section>
-      </div>
-      {tracks.length > 1 && (
         <nav class="catalogue" aria-label="Tracks">
-          {tracks.map((track, i) => (
-            <a href={"/listening-room/" + track.slug + "/"} aria-current={index === i ? "page" : undefined}>
-              {number(i)} &nbsp; {track.title}
+          {tracks.map((item, i) => (
+            <a href={"/listening-room/" + item.slug + "/"} aria-current={index === i ? "page" : undefined}
+               data-title={item.title} data-audio={"/music/" + item.slug + ".mp3"}
+               aria-label={number(i) + " " + item.title + ", " + stamp(item.duration)}>
+              <img src={"/music/" + item.slug + ".jpg"} width="56" height="56" alt="" />
+              <span class="track-info">
+                <span class="mono">{number(i)} &nbsp; {stamp(item.duration)}</span>
+                <span class="track-name">{item.title}</span>
+              </span>
             </a>
           ))}
         </nav>
-      )}
+      </section>
+      <audio id="track" controls preload="metadata" src={mp3}></audio>
+      <div id="record" data-index={index} data-album={album.title}>
+        <TrackPlayer song={song} />
+      </div>
+      {tracks.map((item, i) => i !== index && (
+        <template data-index={i}><TrackPlayer song={item} /></template>
+      ))}
       <footer>
         <small>{song.format}</small>
         <small><a href="/">{profile.shortName.toUpperCase()}</a></small>
