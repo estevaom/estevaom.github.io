@@ -1318,5 +1318,234 @@
         "note": "Breathe for eight bars. Scramble is already waiting around the corner."
       }
     ]
+  },
+  {
+    "slug": "lord-magus-is-dead",
+    "title": "Lord Magus Is Dead",
+    "accent": "Is Dead",
+    "key": "D minor",
+    "tempo": "6/8 → 4/4 → 6/8",
+    "edition": "Instrumental elegy",
+    "description": "A pupil returns to the tower for a guitar lesson after the death of his teacher. An instrumental elegy in thirteen chapters.",
+    "artwork": "An empty chair and an acoustic guitar in the tower at sundown.",
+    "duration": 230.77431,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "The empty chair",
+        "start": 0,
+        "scores": [
+          19,
+          32,
+          4,
+          69,
+          35
+        ],
+        "note": "The door was open. His guitar was still in tune."
+      },
+      {
+        "name": "Your part",
+        "start": 19.71361,
+        "scores": [
+          26,
+          34,
+          6,
+          76,
+          29
+        ],
+        "note": "I played the first line. I knew where you would come in."
+      },
+      {
+        "name": "A lesson in winter",
+        "start": 37.61088,
+        "scores": [
+          38,
+          46,
+          8,
+          66,
+          37
+        ],
+        "note": "For a moment I could hear you counting under your breath."
+      },
+      {
+        "name": "Six bells",
+        "start": 54.56367,
+        "scores": [
+          47,
+          65,
+          27,
+          54,
+          38
+        ],
+        "note": "With the sixth bell, the whole street came to a stop."
+      },
+      {
+        "name": "Lord Magus Is Dead",
+        "start": 70.19947,
+        "scores": [
+          69,
+          81,
+          62,
+          63,
+          47
+        ],
+        "note": "They had to tell me twice."
+      },
+      {
+        "name": "The procession",
+        "start": 85.05791,
+        "scores": [
+          74,
+          86,
+          57,
+          52,
+          55
+        ],
+        "note": "Every window opened as they carried you down the hill."
+      },
+      {
+        "name": "The name you gave me",
+        "start": 100.15469,
+        "scores": [
+          24,
+          36,
+          10,
+          92,
+          34
+        ],
+        "note": "They called you lord. You were the first person to call me a musician."
+      },
+      {
+        "name": "Ink on my fingers",
+        "start": 119.61159,
+        "scores": [
+          51,
+          65,
+          23,
+          47,
+          52
+        ],
+        "note": "I found a page of your music folded in my coat."
+      },
+      {
+        "name": "Against the bells",
+        "start": 135.38087,
+        "scores": [
+          92,
+          98,
+          56,
+          31,
+          93
+        ],
+        "note": "Halfway down the page your hand gave way to mine."
+      },
+      {
+        "name": "Two in the tower",
+        "start": 153.6784,
+        "scores": [
+          93,
+          97,
+          51,
+          42,
+          86
+        ],
+        "note": "We had written the last eight bars together."
+      },
+      {
+        "name": "Everyone sang",
+        "start": 171.78652,
+        "scores": [
+          76,
+          90,
+          78,
+          75,
+          44
+        ],
+        "note": "At the bridge, someone in the crowd took up your part."
+      },
+      {
+        "name": "The last crossing",
+        "start": 186.06775,
+        "scores": [
+          68,
+          84,
+          64,
+          68,
+          47
+        ],
+        "note": "The last voice fell away on the far bank."
+      },
+      {
+        "name": "Both hands",
+        "start": 202.37368,
+        "scores": [
+          18,
+          31,
+          2,
+          88,
+          41
+        ],
+        "note": "This time I played both parts."
+      }
+    ],
+    "story": {
+      "labels": [
+        "Acoustic guitar",
+        "Cello",
+        "Grand piano",
+        "Strings",
+        "Full band",
+        "Electric lead",
+        "Chamber ensemble",
+        "Acoustic duet",
+        "Meter change",
+        "Twin guitars",
+        "Choir",
+        "Reprise",
+        "Solo guitar"
+      ],
+      "dedication": "For a teacher",
+      "credits": [
+        [
+          "Salamander Grand Piano V3",
+          "Alexander Holm",
+          "https://sfzinstruments.github.io/pianos/salamander/",
+          "CC BY 3.0",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        [
+          "Tonejs Instruments",
+          "N. Brosowsky",
+          "https://github.com/nbrosowsky/tonejs-instruments",
+          "CC BY 3.0",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        [
+          "VSCO 2 CE",
+          "Versilian Studios",
+          "https://github.com/sgossner/VSCO-2-CE",
+          "CC0",
+          "https://creativecommons.org/publicdomain/zero/1.0/"
+        ],
+        [
+          "Sonatina Symphonic Orchestra",
+          "Mattias Westlund and contributors",
+          "https://github.com/peastman/sso",
+          "CC Sampling Plus 1.0",
+          "https://creativecommons.org/licenses/sampling+/1.0/"
+        ],
+        [
+          "Naked Drums",
+          "Wilkinson Audio, SFZ conversion by kinwie",
+          "https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums",
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      ],
+      "reference": "Angra’s No Pain for the Dead",
+      "referenceURL": "https://www.youtube.com/watch?v=BRqtTPHMtXI",
+      "notes": "The pupil plays the guitar. The cello answers in the voice of the teacher.",
+      "changes": "Instrument samples were trimmed, repitched, layered, processed and mixed for this performance."
+    }
   }
 ]

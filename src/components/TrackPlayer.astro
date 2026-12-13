@@ -44,6 +44,7 @@ const peaks = (await import(`../../data/${song.slug}.peaks.json`)).default as nu
       <div class="meta">{song.tempo} &nbsp; · &nbsp; {stamp(song.duration)} &nbsp; · &nbsp; Stereo</div>
     </div>
     {clock && <div class="clock" data-clock={JSON.stringify(clock)} hidden></div>}
+    {song.story && <a class="flight-link" href={"/listening-room/" + song.slug + "/story/"}>▶ &nbsp; Story mode &nbsp; · &nbsp; Follow the pupil’s last lesson</a>}
     {flight && <a class="flight-link" href={"/listening-room/flight/" + (song.slug === "cloudbreak-riot" ? "#stage" : "")}>▶ &nbsp; Flight mode &nbsp; · &nbsp; Arcade visualizer</a>}
     <div id="player" hidden>
       <div class="listen">

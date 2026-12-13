@@ -1,0 +1,92 @@
+---
+import tracks from "../../../../data/listening-room.json";
+import RecordingNotes from "../../../components/RecordingNotes.astro";
+import "../../../styles/story.css";
+
+export function getStaticPaths() {
+  return tracks.filter(song => song.story).map(song => ({
+    params: { track: song.slug }, props: { song }
+  }));
+}
+const { song } = Astro.props;
+const story = song.story!;
+const radar = "/listening-room/" + song.slug + "/";
+const cover = "/music/" + song.slug + ".jpg";
+const mp3 = "/music/" + song.slug + ".mp3";
+const url = new URL(Astro.url.pathname, Astro.site);
+const peaks = (await import(`../../../../data/${song.slug}.peaks.json`)).default;
+const stamp = (s: number) => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2, "0");
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{song.title} · Listening Room</title>
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content={song.description} />
+  <meta name="theme-color" content="#160f15" />
+  <meta property="og:type" content="music.song" />
+  <meta property="og:url" content={url} />
+  <meta property="og:title" content={song.title} />
+  <meta property="og:description" content={song.description} />
+  <meta property="og:image" content={new URL(cover, Astro.site)} />
+  <meta property="og:image:alt" content={song.artwork} />
+  <meta property="og:audio" content={new URL(mp3, Astro.site)} />
+  <meta property="og:audio:type" content="audio/mpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="/listening-room/">✧ &nbsp; Listening Room</a>
+    <a href={radar}>Groove Radar ↗</a>
+  </header>
+  <article>
+    <figure>
+      <img src={cover} alt={song.artwork} fetchpriority="high" />
+      <figcaption>
+        <small id="name">01 &nbsp; / &nbsp; {song.chapters[0].name}</small>
+        <p id="line">{song.chapters[0].note}</p>
+      </figcaption>
+    </figure>
+    <section>
+      <small>{story.dedication} &nbsp; · &nbsp; {song.edition}</small>
+      <h1>{song.title.slice(0, -song.accent.length)}<em>{song.accent}</em></h1>
+      <audio id="audio" preload="metadata" controls src={mp3}></audio>
+      <div id="transport" hidden>
+        <div class="row">
+          <button id="play" aria-label="Play">▶</button>
+          <div class="scrub">
+            <canvas id="wave" data-peaks={JSON.stringify(peaks)}></canvas>
+            <div class="counter"><span id="pos">0:00</span><span id="state" role="status"></span><span>{stamp(Math.round(song.duration))}</span></div>
+            <input id="seek" type="range" min="0" max={song.duration} step="0.01" aria-label="Playback position" />
+          </div>
+        </div>
+        <div class="tools">
+          <span>{song.chapters.length} chapters</span>
+          <button id="loop" aria-pressed="false">↻ &nbsp; Loop chapter</button>
+        </div>
+        <div id="chapters">
+          {song.chapters.map((cue, i) => (
+            <button data-start={cue.start} data-title={cue.name} data-note={cue.note}>
+              <i></i><time>{stamp(cue.start)}</time>{cue.name}<span>{story.labels[i]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+  <footer>
+    <span>{song.format} · Stereo</span>
+    <span class="downloads">
+      <button id="share" hidden>Copy link</button>
+      <a id="mp3" href={mp3} download={song.title + ".mp3"}>↓ MP3</a>
+    </span>
+  </footer>
+  <RecordingNotes story={story} />
+</main>
+<script src="../../../scripts/story.ts"></script>
+</body>
+</html>

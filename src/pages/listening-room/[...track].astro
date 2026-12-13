@@ -1,5 +1,6 @@
 ---
 import releases from "../../../data/releases.json";
+import RecordingNotes from "../../components/RecordingNotes.astro";
 import TrackPlayer from "../../components/TrackPlayer.astro";
 import profile from "../../../data/profile.json";
 import catalogue from "../../../data/listening-room.json";
@@ -112,6 +113,7 @@ const mp3 = "/music/" + song.slug + ".mp3";
       {album.slugs.includes("we-are-still-here") && (
         <p class="credits">Arena uses repitched and mixed samples from <a href="https://sfzinstruments.github.io/pianos/salamander/">Salamander Grand Piano V3</a> by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 CE</a> by Versilian Studios (CC0).</p>
       )}
+      {song.story && <RecordingNotes story={song.story} />}
       <footer>
         <small>{song.format}</small>
         <small><a href="/">{profile.shortName.toUpperCase()}</a></small>

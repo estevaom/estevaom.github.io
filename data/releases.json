@@ -39,5 +39,13 @@
       "vector-lock",
       "cloudbreak-riot"
     ]
+  },
+  {
+    "title": "Lord Magus Is Dead",
+    "format": "Single",
+    "description": "A pupil returns to the tower for a guitar lesson after the death of his teacher. An instrumental elegy in thirteen chapters.",
+    "slugs": [
+      "lord-magus-is-dead"
+    ]
   }
 ]

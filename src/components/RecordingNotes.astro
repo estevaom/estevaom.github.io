@@ -1,0 +1,20 @@
+---
+import type tracks from "../../data/listening-room.json";
+interface Props { story: NonNullable<(typeof tracks)[number]["story"]> }
+const { story } = Astro.props;
+---
+<details class="credits">
+  <summary>Recording notes &amp; credits</summary>
+  <p>An original piece inspired by <a href={story.referenceURL}>{story.reference}</a>. {story.notes}</p>
+  <p>{story.changes}</p>
+  <ul>
+    {story.credits.map(([title, artist, url, license, terms]) => (
+      <li><a href={url}>{title}</a> by {artist} (<a href={terms}>{license}</a>)</li>
+    ))}
+  </ul>
+</details>
+<style>
+  summary { cursor: pointer }
+  a { text-decoration: underline }
+  .credits { margin-bottom: 1rem }
+</style>
