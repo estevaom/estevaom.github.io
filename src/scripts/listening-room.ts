@@ -1,3 +1,4 @@
+import { setupClock } from "./score-clock";
 import { setupRadar } from "./groove-radar";
 const audio = document.querySelector<HTMLAudioElement>("#track")!;
 const copy = document.querySelector<HTMLButtonElement>("#copy")!;
@@ -73,6 +74,7 @@ function mount(playNow: boolean) {
   const position = document.querySelector("#pos")!;
   const error = document.querySelector("#err")!;
   const chapters = Array.from(document.querySelectorAll<HTMLButtonElement>(".cue"));
+  const clock = setupClock();
   const showChapter = setupRadar(chapters);
   const starts = chapters.map((button) => Number(button.dataset.start));
   const duration = Number(wave.dataset.duration);
@@ -83,6 +85,7 @@ function mount(playNow: boolean) {
 
   function draw() {
     const time = audio.currentTime;
+    clock(time);
     const index = starts.reduce((last, start, i) => (time >= start - 0.0001 ? i : last), 0);
     if (index !== current || !chapters[current].hasAttribute("aria-current")) {
       chapters[current].removeAttribute("aria-current");

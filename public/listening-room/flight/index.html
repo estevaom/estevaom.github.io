@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Cirrus Nine · Listening Room</title>
+<style>
+*{box-sizing:border-box}
+body{--blue:#70efff;--orange:#ffac61;--white:#f2f6ff;--sub:#96aec2;--line:#7391ac44;margin:0;background:radial-gradient(ellipse at 22% 50%,#102b46,transparent 64%),#060e1a;color:var(--white);font:15px/1.45 system-ui,sans-serif;display:grid;align-items:center;min-height:100svh}
+main{margin:auto;width:min(1110px,91vw);padding:24px 0}
+header,footer,.row,.transport,.between,.flighttext,.flighthead{display:flex;align-items:center;gap:14px}
+header,footer,.between,.flighttext,.flighthead{justify-content:space-between}
+header,footer,.tiny,.num,time,.flighthead,.counter,#tempo,.tag{font:12px/1.5 ui-monospace,'DejaVu Sans Mono',monospace}
+header,.tag,.tiny,.flighthead,footer{text-transform:uppercase;letter-spacing:1.6px}
+header,footer{color:var(--sub)}header{border-bottom:1px solid var(--line);padding-bottom:16px}
+footer{border-top:1px solid var(--line);padding-top:15px;letter-spacing:1px;font-size:11px}
+button{color:inherit;background:none;cursor:pointer;font:inherit;border:0;padding:0}
+button:hover,button:focus-visible{color:var(--blue)}:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+article{display:grid;grid-template-columns: minmax(0, .89fr) minmax(0,1.11fr);align-items:center;gap:6%;margin:32px 0}
+.blue,header strong,.cue[aria-current=true],.cue[aria-current=true] time,#loop[aria-pressed=true]{color:var(--blue)}
+.plate{position:relative;overflow:hidden;border:1px solid #5ca5c7;box-shadow:0 10px 45px #02051388;background:#0d3252;isolation:isolate}
+.plate:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,#06162c17 2px 3px);pointer-events:none}
+#flight{width:100%;image-rendering:pixelated;display:block}
+.flighthead,.flighttext{position:absolute;left:6%;right:6%;text-shadow:1px 1px 3px #031120;z-index:1}
+.flighthead{top:5%;font-weight:700}.flighttext{bottom:5%;align-items:end}
+#place{font-size:clamp(23px,2.4vw,36px);font-weight:850;font-style:italic;letter-spacing:-.045em;line-height:1.05}
+#hud{color:#fff1b7;display:block;margin-bottom:4px}#motion{padding:4px 6px;font-size:11px;letter-spacing:1px;background:#061932a6;border:1px solid #d2f9ff66}
+#motion:hover{color:white}
+.logo{font-size:clamp(39px,6vw,78px);text-transform:uppercase;font-style:italic;font-weight:950;letter-spacing:-.074em;line-height:1;margin:0 0 12px;transform:skewX(-4deg)}
+.logo i{color:var(--blue)}.stripes{height:10px;width:54px;background:repeating-linear-gradient(112deg,var(--blue) 0 5px,transparent 5px 9px);display:inline-block;vertical-align:middle;margin-right:11px}
+.tiny{color:var(--sub)}.tag{color:var(--orange)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:23px 0}
+nav button{text-align:left;padding:14px 13px;border:1px solid var(--line);background:#10203480;line-height:1.25;position:relative}
+nav button[aria-pressed=true]{border-color:#70efffc2;background:linear-gradient(115deg,#12405b,#142532);box-shadow:inset 3px 0 var(--blue)}
+nav button[aria-pressed=true] .tiny{color:var(--blue)}
+nav b{display:block;margin-top:5px;font-size:clamp(16px,1.7vw,22px);letter-spacing:-.03em;font-weight:620}
+#story{margin:0 0 20px;color:#c5d7e4;min-height:3em}
+#play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#061625;flex-shrink:0;background:var(--white)}
+#play:hover{background:var(--blue)}#play svg{width:24px;fill:currentColor}
+.scrub{flex:1;min-width:0}#wave{display:block;cursor:pointer;width:100%;height:56px;touch-action:pan-y}
+.counter{color:var(--sub)}#now{color:var(--blue)}
+#launch{width:100%;padding:14px 16px;margin:17px 0 6px;text-align:center;text-transform:uppercase;font-size:15px;font-style:italic;letter-spacing:1px;font-weight:850;color:#1d140b;background:var(--orange);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#launch:hover{background:#ffd392}#launch:focus-visible{outline:0;box-shadow:inset 0 0 0 4px white}
+#launch:disabled{cursor:wait;background:#fed3a3}
+.tools{margin-bottom:7px;color:var(--sub);font-size:13px}.tools button{padding:9px 0}
+#cues{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+#cues.short{grid-template-columns:1fr}
+.cue{display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid var(--line);min-height:36px;font-size:14px}
+.cue time{color:var(--sub);font-size:11px}.cue[aria-current=true]:after{content:'◆';font-size:8px;margin-left:auto}
+.short .cue{min-height:43px}.num{color:var(--blue)}
+#err{color:var(--orange)}
+@media(max-width:935px){nav b{font-size:16px}nav button{padding:11px 10px}.tiny{font-size:10px}.cue{gap:5px;font-size:13px}#cues{column-gap:12px}}
+@media(max-width:780px){main{max-width:510px;padding:16px 0}article{display:flex;flex-direction:column;margin:16px 0 25px;gap:18px}
+section{width:100%}.plate{width:min(100%,360px);aspect-ratio:1.38}#flight{position:absolute;height:100%;object-fit:cover;object-position:center 50%}body.live #flight{object-position:center 80%}
+.flighttext{bottom:6%}.flighthead{font-size:10px}.logo{font-size:38px;margin:0}.logo+.tiny{display:none}
+nav{margin:13px 0}nav button{padding:9px}nav b{font-size:clamp(14px,3.95vw,19px)}header,footer{font-size:10px;letter-spacing:1px}#story{font-size:14px;margin-bottom:10px;min-height:0}#play{width:46px;height:46px}
+#wave{height:42px}#launch{margin-top:10px}.cue{min-height:42px}#cues{column-gap:14px}.tiny{letter-spacing:1px}.counter{font-size:11px}.stripes{width:29px}
+}
+@media(max-width:370px){#cues{grid-template-columns:1fr}.flighttext{gap:3px}#place{font-size:20px}footer{letter-spacing:0}}
+</style></head>
+<body><main><header><a style="color:inherit" href="/listening-room/vector-lock/">← Listening Room</a><span>Original score</span></header>
+<article><div class="plate">
+<canvas id="flight" width="384" height="480" aria-label="Pixel art flight over a city on the water"></canvas>
+<div class="flighthead"><span id="mode">Stage select</span><button id="motion" aria-pressed="true">Motion on</button></div>
+<div class="flighttext"><div><span id="hud" class="tiny"></span><div id="place"></div></div><span id="tempo"></span></div>
+</div>
+<section><h1 class="logo">Cirrus <i>Nine</i></h1>
+<div class="tiny"><i class="stripes"></i>Arcade flight series &nbsp; / &nbsp; 01</div>
+<nav aria-label="Choose music"><button id="select"><span class="tiny">00 · Stage select</span><b>Vector Lock</b></button><button id="stage"><span class="tiny">01 · Stage one</span><b>Cloudbreak Riot</b></button></nav>
+<p id="story"></p>
+<div class="transport"><button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="icon"/></svg></button>
+<div class="scrub"><canvas role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" id="wave"></canvas><div class="between counter"><span id="now"></span><span id="state" role="status"></span><span id="end"></span></div></div></div>
+<button id="launch">Launch Stage 1 &nbsp; ▶▶</button>
+<div class="between tools"><button id="loop" aria-pressed="true">↻ &nbsp;Loop track</button><button id="save">↓ &nbsp;Save MP3</button></div>
+<div id="cues"></div><div id="err" role="alert"></div></section></article>
+<footer><span>48 kHz &nbsp; / &nbsp; 320 kbps stereo</span><span>Flight mode</span></footer></main>
+<script>
+const tracks=[{"title":"Vector Lock","slug":"select","tempo":150,"samples":1843200,"chapters":[["On the grid",0.0],["Wind check",12.8],["Clear to fly",25.6]],"peaks":[238,153,169,145,130,70,143,161,169,134,115,139,172,187,138,148,143,151,157,143,127,216,146,156,99,166,145,139,86,139,149,147,104,203,141,199,128,130,159,178,192,171,167,154,112,86,182,181,209,213,159,96,149,150,175,165,153,172,186,185,172,117,153,199,166,146,160,213,140,157,144,124,85,154,145,159,100,136,135,186,160,139,143,132,140,153,95,171,184,165,149,135,164,153,147,88,151,152,136,64,213,147,186,178,167,93,187,191,175,173,153,108,137,178,188,217,180,185,172,132,126,203,169,164,110,171,128,144,125,203,187,159,142,199,211,156,173,138,125,115,163,158,152,94,130,144,212,151,183,162,153,168,151,94,198,180,178,145,150,147,149,120,117,153,152,133,166,204,207,128,108,158,156,212,158,185,158,141,92,150,155,191,170,200,129,133,144,177,197,135,180,195,178,152,125,123,180,179,153,91,223,162,186,176,166,89,143,164,174,135,124,144,166,170,140,191,180,176,170,143,122,191,165,180,126,171,168,155,110,145,152,155,105,201,241,183,173,175,138,167,199,169,167,152,124,85,195,183,204,179,182,166,159,103,182,180,154,123,150,159,142,155,176,189,178,187,207,228,159,168,160,145,109,157,146,192,162,167,147,154,112,152,171,205,199,201,145,121,153,161,147,149,174,175,144,102,167,158,149,100,218,147,188,115,162,160,154,149,187,188,162,129,149,189,178,174,196,215,160,177,164,158,99,168,164,213,215,154,93,158,164,154,113,208,235,202,170,175,111,122,172,188,204,145,156,147,157,102,177,169,233,229,204,124,173,181,166,127,198,192,166,122,114,142,146,142,163,203,206,121,134,148,90,146,139,217,200,149,108,137,153,163,168,212,211,130,130,139,154,146,125,144,186,139,142,125,144,121,139,111,226,190,193,151,147,100,150,172,204,193,123,153,141,141,123,157,186,220,160,173,103,161,173,142,110,223,182,167,118,139,149,141,105,208,142,200,132,128,151,142,141,170,192,165,142,113,190,180,174,170,224,162,185,165,164,111,151,165,195,238,158,149,137,163,159,142,152,255,210,191,179,148,82,163,168,203,160,150,142,160,122,162,184,198,198,187,141,148,190,179,153,148,191,172,151,107,148,132,137,69,240,217,180,187,169,105,127,148,217,192,159,123,142,184,170,176,196,187,196,157,135,183,172,145,83,226,170,175,148,166,169,160,166,221,195,172,154,146,118,122,156,177,181,138,149,147,160,114,169,168,231,171,195,120,150,171,168,118,177,177,154,123,125,162,152,131,155,190,186,157,117,163,159,162,145,198,180,150,92,170,182,174,176,221,176,150,154,153,137,141,169,186,228,181,165,106,164,154,148,92,232,136,160,139,152,115,136,146,183,176,141,153,145,128,112,178,192,200,183,161,96,165,169,163,114,196,177,167,118,147,157,156,94,200,143,200,169,171,134,114,154,175,194,168,141,102,184,181,174,169,226,166,177,117,151,163,160,122,192,197,172,158,148,170,138,156,163,213,158,193,134,152,91,157,145,220,162,119,156,143,123,141,159,212,196,180,153,108,173,173,136,147,200,178,153,107,173,160,152,111,219,211,154,105,155,156,152,147,206,203,171,122,123,153,155,164,191,209,147,162,139,147,106,163,153,215,159,199,113,152,152,149,106,204,242,185,171,175,140,113,144,168,199,154,149,148,156,99,180,181,220,179,181,110,172,183,182,141,182,199,176,136,133,171,159,143,150,249,198,186,179,158,100,150,148,228,176,160,94,168,182,176,176,219,171,186,126,126,162,144,130,70,61,56,49,43,45,42,46,40],"url":"/music/vector-lock.mp3"},{"title":"Cloudbreak Riot","slug":"stage","tempo":180,"samples":6144000,"chapters":[["Scramble",0.0],["Canal run",10.666667],["Needlepoint",21.333333],["Updraft",32.0],["Cloudbreak",42.666667],["Sunward",53.333333],["Into the eye",64.0],["Crossfire",74.666667],["Mirror flight",85.333333],["Second wind",96.0],["Above the storm",106.666667],["Over the edge",117.333333]],"peaks":[221,204,162,205,176,211,166,142,209,161,207,180,195,180,159,159,182,171,206,173,203,169,209,139,199,224,179,165,207,194,199,194,168,216,201,209,186,217,188,181,172,200,203,204,204,197,199,180,217,163,249,188,231,196,214,174,211,174,225,213,209,210,202,196,117,64,185,174,210,168,211,198,210,194,177,241,178,190,207,191,215,214,191,247,216,204,195,207,237,209,190,219,182,206,177,209,175,215,175,176,212,194,184,208,189,181,190,179,225,179,199,199,184,214,209,181,239,210,228,193,191,230,201,197,177,253,199,200,211,193,204,235,195,228,193,206,209,209,219,200,189,218,207,212,201,209,190,218,182,208,242,237,200,207,223,224,220,173,220,171,209,185,214,189,225,193,229,203,212,173,219,196,176,189,187,249,197,195,225,191,209,227,203,240,217,210,195,201,222,201,185,225,219,221,194,232,181,231,218,218,238,222,189,214,202,214,200,175,200,180,190,206,188,217,203,180,247,201,219,166,181,215,198,195,172,218,180,191,218,177,196,196,187,224,172,184,185,214,190,183,180,212,213,208,208,212,204,211,194,217,241,230,191,209,224,219,212,171,231,190,209,183,222,177,206,97,176,186,214,198,206,192,192,208,194,239,206,221,217,225,197,230,198,240,211,206,211,238,210,227,198,220,192,222,203,220,208,219,205,202,226,206,227,199,220,188,215,191,234,207,229,203,224,198,229,200,227,211,229,206,227,229,205,230,199,241,210,224,214,218,218,226,214,228,191,230,199,226,174,209,211,222,202,190,195,226,202,220,215,221,239,209,214,214,246,219,240,186,221,212,221,217,177,214,199,232,235,206,224,212,215,207,199,215,201,237,199,187,221,226,216,217,211,229,192,223,207,242,221,223,188,224,194,228,207,197,202,208,220,236,235,211,211,212,201,209,173,198,229,200,199,219,207,184,205,190,204,214,197,194,201,185,188,175,181,251,217,201,228,217,206,196,202,236,221,221,220,223,219,197,208,214,215,206,220,191,189,221,185,187,253,205,205,209,207,202,182,213,247,223,223,245,234,176,189,107,197,195,214,188,194,173,203,158,207,89,165,205,190,203,158,200,189,213,197,213,199,207,211,165,192,147,138,216,188,211,186,197,190,194,255,213,187,236,186,196,168,207,100,140,189,191,188,199,185,194,201,220,222,183,230,201,199,204,158,157,204,221,208,210,203,209,236,216,179,198,198,199,209,186,180,211,197,220,187,213,216,210,212,175,235,229,189,199,215,215,212,167,213,180,207,206,217,218,202,209,213,184,193,157,209,186,165,182,174,244,211,202,214,216,207,228,180,224,200,201,189,186,216,192,176,218,215,227,189,221,209,216,231,205,241,209,167,198,203,216,191,185,201,187,171,189,192,186,198,200,228,203,181,167,191,200,201,192,174,215,198,180,221,208,204,181,194,218,180,186,181,215,193,183,181,210,206,198,201,208,189,217,203,206,243,230,200,214,227,222,215,183,235,208,199,204,214,203,201,101,176,189,214,205,214,197,192,218,209,242,208,201,237,228,218,220,219,244,216,220,215,246,234,234,201,226,193,235,214,203,199,209,216,223,229,209,225,207,220,191,218,210,239,211,205,222,230,199,230,210,231,210,230,205,227,239,216,232,198,244,233,205,241,186,242,215,231,231,195,226,205,227,170,206,199,226,208,211,193,218,202,205,226,205,240,217,213,222,243,203,244,193,223,207,228,200,231,205,231,183,213,207,222,217,219,209,200,213,195,239,200,218,198,228,202,235,198,226,197,221,208,241,192,227,186,223,195,225,209,236,216,105,82,75],"url":"/music/cloudbreak-riot.mp3"}],$=id=>document.getElementById(id);
+const desc=['A syncopated bass line and a four-note flight call. Press play, then launch whenever you like. The music switches on the next downbeat.',
+'The flight call opens up at 180 BPM. Listen for the glass bells over the harbor, then follow the shifting accents through Crossfire.'];
+let index=0,ctx,source,offset=0,started=0,running=false,looping=true,ticket=0,last=-1,queued=null,moving=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const duration=()=>tracks[index].samples/48000,stamp=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const decoded=[];
+function decode(i){
+ return decoded[i]??=fetch(tracks[i].url).then(response=>{
+  if(!response.ok)throw Error(response.status);
+  return response.arrayBuffer();
+ }).then(data=>ctx.decodeAudioData(data)).catch(e=>{decoded[i]=null;throw e})
+}
+function pos(){if(!source)return offset;const t=Math.max(0,ctx.currentTime-started)+offset;return looping?t%duration():Math.min(duration(),t)}
+function stopNode(node,when,fade){
+ if(!node)return;
+ node.onended=null;const gain=node.amp.gain;
+ gain.cancelScheduledValues(when);gain.setTargetAtTime(0,when,fade/6);node.stop(when+fade)
+}
+function halt(){
+ offset=pos();++ticket;running=false;
+ if(source)stopNode(source,ctx.currentTime,.029);
+ if(queued?.next){stopNode(queued.next,ctx.currentTime,.018)}
+ source=null;queued=null;$('state').textContent='';paint()
+}
+function node(pcm,start,at){
+ const n=ctx.createBufferSource();n.buffer=pcm;n.loop=looping;
+ n.amp=ctx.createGain();n.connect(n.amp).connect(ctx.destination);
+ n.amp.gain.setValueAtTime(0,start);n.amp.gain.linearRampToValueAtTime(1,start+.006);
+ n.onended=()=>{if(n===source&&!queued){source=null;offset=0;running=false;paint()}};
+ n.start(start,at);return n
+}
+function failed(id){if(id===ticket){halt();$('err').textContent='Playback could not start. The MP3 download is available below.'}}
+async function play(){
+ const id=++ticket,i=index;running=true;$('state').textContent='Loading…';paint();
+ try{
+  if(!ctx)ctx=new AudioContext({sampleRate:48000});
+  await ctx.resume();if(id!==ticket)return;
+  const pcm=await decode(i);if(id!==ticket)return;
+  if(offset>=duration()-.002)offset=0;
+  started=ctx.currentTime+.017;source=node(pcm,started,offset);$('state').textContent='';paint();
+  decode(1-i).catch(()=>{decoded[1-i]=null})
+ }catch(e){failed(id)}
+}
+function seek(t){const resume=running;halt();offset=Math.max(0,Math.min(t,duration()-.001));resume?play():paint()}
+function show(i){
+ index=i;last=-1;
+ document.body.classList.toggle('live',!!i);$('mode').textContent=i?'01 / Azure port':'Stage select';
+ $('tempo').textContent=tracks[i].tempo+' BPM';$('story').textContent=desc[i];$('err').textContent='';
+ $('end').textContent=stamp(duration());$('wave').setAttribute('aria-valuemax',duration());
+ for(const [n,x] of tracks.entries())$(x.slug).setAttribute('aria-pressed',n===i);
+ $('cues').replaceChildren();$('cues').classList.toggle('short',!i);
+ for(const [name,time] of tracks[i].chapters){
+  const b=document.createElement('button');b.className='cue';b.innerHTML='<time>'+stamp(time)+'</time>'+name;b.onclick=()=>seek(time);$('cues').append(b)
+ }
+ paint()
+}
+function select(i,start){halt();offset=0;show(i);if(start)play()}
+async function launch(){
+ if(queued)return;
+ if(index===1||!source)return select(1-index,true);
+ const id=ticket;
+ queued={};paint();
+ try{
+  const pcm=await decode(1);if(id!==ticket)return;
+  const bar=240/tracks[0].tempo;
+  const when=started-offset+Math.ceil((ctx.currentTime-started+offset+.045)/bar)*bar;
+  queued={when,next:node(pcm,when,0)};
+  stopNode(source,when-.018,.025);
+  tick()
+ }catch(e){failed(id)}
+}
+function tick(){
+ if(queued?.next&&ctx.currentTime>=queued.when){
+  source=queued.next;started=queued.when;offset=0;queued=null;$('state').textContent='';show(1)
+ }
+}
+function paint(){
+ const t=pos(),item=tracks[index],j=item.chapters.findLastIndex(c=>t>=c[1]);
+ if(j!==last){last=j;$('place').textContent=item.chapters[j][0];$('hud').textContent='Section '+String(j+1).padStart(2,'0')+' / '+String(item.chapters.length).padStart(2,'0');[...$('cues').children].forEach((b,n)=>b.setAttribute('aria-current',j===n))}
+ $('now').textContent=stamp(t);$('play').setAttribute('aria-label',running?'Pause':'Play');
+ $('icon').setAttribute('d',running?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 2L22 12L6 22Z');
+ $('motion').textContent=moving?'Motion on':'Motion off';$('motion').setAttribute('aria-pressed',moving);
+ $('launch').disabled=!!queued;$('loop').disabled=!!queued;
+ $('launch').textContent=queued?'Launch armed  ▸▸':index?'◀  Back to stage select':'Launch stage 1  ▸▸';
+ const cv=$('wave'),w=cv.clientWidth,h=cv.clientHeight,k=cv.getContext('2d');
+ cv.setAttribute('aria-valuenow',t.toFixed(2));cv.setAttribute('aria-valuetext',stamp(t));
+ if(cv.width!==2*w||cv.height!==2*h){cv.width=w*2;cv.height=h*2}
+ k.setTransform(2,0,0,2,0,0);k.clearRect(0,0,w,h);
+ for(let a=0;a<w;a+=3){const ht=3+(h-12)*item.peaks[Math.floor(a/w*item.peaks.length)]/255;k.fillStyle=a/w<=t/duration()?'#70efff':'#4a6988';k.fillRect(a,(h-ht)/2,2,ht)}
+ k.fillStyle='#ffac61';for(const c of item.chapters)k.fillRect(w*c[1]/duration(),0,2,4);k.fillRect(t*w/duration(),0,2,h)
+}
+$('play').onclick=()=>running?halt():play();
+$('launch').onclick=launch;$('motion').onclick=()=>{moving=!moving;paint()};
+$('loop').onclick=()=>{const t=pos();looping=!looping;$('loop').setAttribute('aria-pressed',looping);if(source){source.loop=looping;offset=t;started=ctx.currentTime}};
+$('wave').onclick=e=>seek(e.offsetX/$('wave').clientWidth*duration());
+$('wave').onkeydown=e=>{const v={Home:0,End:duration()-.5,ArrowRight:pos()+5,ArrowLeft:pos()-5}[e.key];if(v!=null){e.preventDefault();seek(v)}};
+document.onkeydown=e=>{if(e.repeat||e.target.closest('button,a'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.code==='Enter')launch()};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=tracks[index].url;a.download=tracks[index].title+'.mp3';a.click()
+};
+for(const [n,x] of tracks.entries())$(x.slug).onclick=()=>select(n,true);
+// A silent flight display. The music's decoded position drives all motion.
+const pane=$('flight'), g=pane.getContext('2d'),pi=Math.PI;
+g.imageSmoothingEnabled=false;
+const sea=new Image,clouds=new Image;
+sea.src='/listening-room/flight/port.png';clouds.src='/listening-room/flight/sky.png';
+function path(points,color){
+ g.fillStyle=color;g.beginPath();for(let [x,y] of points)g.lineTo(x,y);g.closePath();g.fill()
+}
+function stroke(points,color,w=1){
+ g.strokeStyle=color;g.lineWidth=w;g.beginPath();for(let [x,y] of points)g.lineTo(x,y);g.stroke()
+}
+function arc(x,y,r,color,start=0,end=2*pi,w=1){
+ g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.arc(x,y,r,start,end);g.stroke()
+}
+function pilot(x,y,size,bank,t,shadow=false){
+ g.save();g.translate(Math.round(x),Math.round(y));g.scale(size,size);g.rotate(bank)
+ const hull=shadow?'#031630':'#0e1835';
+ if(!shadow){
+  for(let i of [-1,1])for(let [w,len,col] of [[6,38,'#2774ffaa'],[3,28,'#00f7ff'],[1.5,17,'#f8fcff']]){
+   path([[i*11-w,26],[i*11,26+len*(.83+.13*Math.cos(t*49+i))],[i*11+w,26]],col)
+  }
+ }
+ for(let sign of [-1,1]){
+  g.save();g.scale(sign,1)
+  path([[-1,-43],[4,-31],[7,-6],[11,-13],[13,-27],[17,-25],[18,-3],[39,12],[42,5],[45,5],[46,25],[19,19],[18,32],[9,32],[6,22],[-1,27]],hull)
+  if(!shadow){
+   path([[4,-6],[10,-7],[42,16],[44,23],[18,16],[8,13]],'#8aa2c6')
+   path([[12,-4],[15,-8],[41,14],[17,10]],'#f6fcff')
+   path([[21,1],[37,11],[36,19],[32,18],[32,11]],'#fc4d3c')
+   path([[6,-3],[12,-12],[14,-24],[16,-21],[16,19],[13,27],[8,22]],'#3a5075')
+   path([[9,-7],[13,-16],[15,11],[9,20]],'#ed3c29')
+   path([[10,13],[13,0],[15,9],[14,18],[12,21]],'#ffb02c')
+   path([[0,-39],[3,-29],[5,-5],[9,11],[4,20],[0,24]],sign<0?'#9db2c9':'#fefcea')
+   path([[0,-25],[3,-16],[3,-5],[0,1]],'#102441')
+   path([[0,-22],[2,-15],[1,-8],[0,-6]],'#44f1ff')
+   path([[0,-4],[5,11],[2,18],[0,22]],sign<0?'#b21c35':'#f8472c')
+   path([[42,6],[44,6],[44,18],[41,18]],'#ffbb43')
+   stroke([[9,26],[15,26]],'#bffbff',2)
+  }
+  g.restore()
+ }
+ g.restore()
+}
+function plate(image,offset,alpha){
+ if(!image.naturalWidth)return;
+ const h=image.naturalHeight,top=(Math.floor(offset)%h+h)%h;g.globalAlpha=alpha;
+ g.drawImage(image,0,top);g.drawImage(image,0,top-h);g.globalAlpha=1
+}
+function orb(x,y,c){
+ if(x<-6||x>390||y<0||y>490)return;
+ g.fillStyle=c;g.beginPath();g.arc(x,y,4,0,pi*2);g.fill()
+ g.fillStyle='#fff6f3';g.beginPath();g.arc(x,y,1.8,0,pi*2);g.fill()
+}
+function flight(t){
+ const scene=index===1,beat=t*tracks[index].tempo/60;
+ const section=Math.floor(beat/32);
+ const x=192+(scene?Math.sin(t*2.24)*62+Math.sin(t*3.01)*15:0);
+ const y=scene?335+Math.sin(t*2.1)*21:222+Math.cos(t*2)*3;
+ const bank=scene?.145*Math.cos(t*2.24):.04*Math.sin(2*t);
+ g.fillStyle='#0d2543';g.fillRect(0,0,384,480)
+ plate(sea,scene?144*t:40*t,1);
+ const alpha=scene?.42+.46*(1+Math.sin((t-32)*pi/19))*.5:.48;
+ plate(clouds,scene?300*t+380:80*t+520,alpha);
+ g.fillStyle=scene?'#0b184d30':'#07163f87';g.fillRect(0,0,384,480);
+ if(!scene){
+  for(let i=0;i<72;i++){
+   let a=i*pi/36+t*.18,rad=i%6===0?142:136
+   stroke([[192+130*Math.cos(a),223+130*Math.sin(a)],[192+rad*Math.cos(a),223+rad*Math.sin(a)]],'#a9faffb0',i%6?1:2)
+  }
+  for(let q=0;q<4;q++){
+   const a=q*pi/2-t*.38
+   arc(192,223,109,'#75ffed',a,a+.83,2)
+   arc(192,223,128,'#acefff92',a,a+1.5)
+  }
+  g.strokeStyle='#9bfaff77';g.setLineDash([2,5]);g.strokeRect(43,74,298,298);g.setLineDash([])
+ }else{
+  // The two rotating pinwheels get denser for the short cross-rhythm break.
+  const waves=section===7?6:section===6?1:3;
+  for(let s of [-1,1])for(let q=0;q<waves;q++){
+   let cycle=(t+q*1.067+(s+1)*.24)%3.2;
+   const nx=192+s*103+Math.cos((t-cycle)*1.65)*31;
+   for(let k=0;k<18;k++){
+    const a=pi*k/9+s*(t-cycle)*.96+cycle*.23*s;
+    orb(nx+Math.cos(a)*cycle*121,28+cycle*48+Math.sin(a)*cycle*123,s===1?'#fe356e':'#3821dc')
+   }
+  }
+  for(let i=0;i<14;i++){
+   const yy=(i*43+t*490)%520;
+   stroke([[(i*113)%384,yy],[(i*113)%384,yy+18]],'#d4fbff42')
+  }
+ }
+ const scale=scene?.66:1.95;
+ g.globalAlpha=.36;pilot(x-9,y+18,scale,bank,t,true);g.globalAlpha=1;pilot(x,y,scale,bank,t)
+ let veil=g.createLinearGradient(0,0,0,480);
+ veil.addColorStop(0,'#041222aa');veil.addColorStop(.2,'#05132400');veil.addColorStop(.72,'#06102400');veil.addColorStop(1,'#040b1af5');
+ g.fillStyle=veil;g.fillRect(0,0,384,480)
+ if(scene&&t<.45){g.fillStyle='rgba(201,248,255,'+.68*(1-t/.45)+')';g.fillRect(0,0,384,480)}
+ if(!scene&&queued){g.fillStyle='#8ceeff36';g.fillRect(0,0,384,480)}
+}
+
+show(location.hash==='#stage'?1:0);window.onresize=paint;
+let prev=0,drawn='';
+function frame(ts){
+ tick();if(ts-prev>=31){
+  if(running)paint();
+  const t=moving?pos():index?12:0;
+  const key=index+'/'+t+'/'+sea.naturalWidth+'/'+clouds.naturalWidth;
+  if(drawn!==key){flight(t);drawn=key}prev=ts
+ }
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);setInterval(tick,150);
+</script></body></html>

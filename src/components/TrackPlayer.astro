@@ -1,4 +1,6 @@
 ---
+import waltz from "../../data/europa-waltz.clock.json";
+import suite from "../../data/the-geometry-of-time.clock.json";
 import axes from "../../data/radar-axes.json";
 import type tracks from "../../data/listening-room.json";
 
@@ -7,6 +9,8 @@ const { song } = Astro.props;
 const number = (n: number) => String(n + 1).padStart(2, "0");
 const stamp = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const cover = "/music/" + song.slug + ".jpg";
+const clock = song.slug === "europa-waltz" ? waltz : song.slug === "the-geometry-of-time" ? suite : null;
+const flight = song.slug === "vector-lock" || song.slug === "cloudbreak-riot";
 const peaks = (await import(`../../data/${song.slug}.peaks.json`)).default as number[];
 ---
 <div class="columns">
@@ -39,6 +43,8 @@ const peaks = (await import(`../../data/${song.slug}.peaks.json`)).default as nu
       <h1 id="title">{song.title.slice(0, song.title.length - song.accent.length)}<span>{song.accent}</span></h1>
       <div class="meta">{song.tempo} &nbsp; · &nbsp; {stamp(song.duration)} &nbsp; · &nbsp; Stereo</div>
     </div>
+    {clock && <div class="clock" data-clock={JSON.stringify(clock)} hidden></div>}
+    {flight && <a class="flight-link" href={"/listening-room/flight/" + (song.slug === "cloudbreak-riot" ? "#stage" : "")}>▶ &nbsp; Flight mode &nbsp; · &nbsp; Arcade visualizer</a>}
     <div id="player" hidden>
       <div class="listen">
         <canvas id="wave" role="slider" aria-label="Track position" aria-valuemin="0"
@@ -82,12 +88,12 @@ const peaks = (await import(`../../data/${song.slug}.peaks.json`)).default as nu
               <time>{stamp(chapter.start)}</time>
             </span>
             {chapter.scores.map((score,j) => (
-              <span class:list={["metric", {full: score === 100}]} data-axis={j}
-                style={{"--tint": axes[j].color, "--v": score+"%"}}>{score}<i></i></span>
+              <span class:list={["metric", {full: score >= 100}]} data-axis={j}
+                style={{"--tint": axes[j].color, "--v": Math.min(100, score)+"%"}}>{score}<i></i></span>
             ))}
           </button>
         ))}
-        <p id="hint" aria-live="polite">Estimated dance ratings out of 100. Select a chapter to cue it or a column heading to explore that rating.</p>
+        <p id="hint" aria-live="polite">Estimated dance ratings out of 100. {song.slug === "the-geometry-of-time" && "One Credit breaks the scale."} Select a chapter to cue it or a column heading to explore that rating.</p>
       </div>
     </div>
   </section>

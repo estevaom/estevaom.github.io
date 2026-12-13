@@ -622,5 +622,701 @@
         "start": 244.537472
       }
     ]
+  },
+  {
+    "slug": "europa-waltz",
+    "title": "Europa Waltz",
+    "accent": "Waltz",
+    "key": "F♯ minor",
+    "tempo": "3/4",
+    "edition": "Side B · Bonus track",
+    "description": "The band loved this one. We hope the fans do too. The bells of The Hundredth Hour and No Dawn on Europa meet on a ballroom floor.",
+    "artwork": "The Europa Waltz sleeve in midnight blue and gold.",
+    "duration": 209.378,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "The hour",
+        "start": 0,
+        "scores": [
+          26,
+          41,
+          14,
+          77,
+          23
+        ],
+        "note": "C♯, G♯, E. The first three bells land exactly where they did in The Hundredth Hour. Put your weight on the first and turn through the other two."
+      },
+      {
+        "name": "Second hand",
+        "start": 25.289146,
+        "scores": [
+          48,
+          65,
+          45,
+          57,
+          39
+        ],
+        "note": "Listen to the strings lean into the second beat. The piano carries the five notes up into the next turn."
+      },
+      {
+        "name": "Europa",
+        "start": 48.950514,
+        "scores": [
+          69,
+          78,
+          57,
+          61,
+          51
+        ],
+        "note": "The bass takes the first step. Two short bows answer it while the longer line from The Signal slips between them."
+      },
+      {
+        "name": "Totality",
+        "start": 71.437734,
+        "scores": [
+          21,
+          39,
+          12,
+          100,
+          18
+        ],
+        "note": "Hold the opening note and let the floor slow down. The last two chords of each bar are still there, almost whispered."
+      },
+      {
+        "name": "Under the ice",
+        "start": 94.798464,
+        "scores": [
+          86,
+          93,
+          63,
+          48,
+          73
+        ],
+        "note": "The bright bells cross from left to right in the same long room as before. Keep turning in three as the smaller notes gather speed."
+      },
+      {
+        "name": "Event horizon",
+        "start": 124.02458,
+        "scores": [
+          92,
+          98,
+          76,
+          22,
+          100
+        ],
+        "note": "Three, three, four, three, three. That metallic tapping takes three cycles to meet the waltz again. Follow the bass through four turns."
+      },
+      {
+        "name": "Double orbit",
+        "start": 143.023802,
+        "scores": [
+          95,
+          97,
+          86,
+          48,
+          71
+        ],
+        "note": "The two melodies overlap. Let one foot follow the bass while the high bells and the lower strings take turns leading."
+      },
+      {
+        "name": "Last turn",
+        "start": 174.110468,
+        "scores": [
+          24,
+          45,
+          15,
+          95,
+          19
+        ],
+        "note": "The clock returns to its old pace, then gives up counting. Hold the final F♯ until the last bell fades."
+      }
+    ]
+  },
+  {
+    "slug": "the-geometry-of-time",
+    "title": "The Geometry of Time",
+    "accent": "Time",
+    "key": "F♯ minor",
+    "tempo": "Mixed meter",
+    "edition": "Twelve movements",
+    "description": "Twelve movements in twelve minutes. Follow the changing time signatures from First Principle to Proof by Light.",
+    "artwork": "Geometric paths of light on the cover of The Geometry of Time.",
+    "duration": 720.0,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "First Principle",
+        "start": 0,
+        "scores": [
+          20,
+          22,
+          81,
+          71,
+          32
+        ],
+        "note": "Three, two, two. Wait for the first point of light to come through the voices."
+      },
+      {
+        "name": "Borrowed Teeth",
+        "start": 48,
+        "scores": [
+          82,
+          74,
+          35,
+          24,
+          93
+        ],
+        "note": "Two long steps, two short ones, then one long step to catch the next downbeat."
+      },
+      {
+        "name": "Five Against Four",
+        "start": 100,
+        "scores": [
+          66,
+          71,
+          46,
+          69,
+          76
+        ],
+        "note": "The low pulse counts to five. The little brass figure counts to four and slowly walks through the bar."
+      },
+      {
+        "name": "Paper Wings",
+        "start": 160,
+        "scores": [
+          62,
+          60,
+          88,
+          72,
+          55
+        ],
+        "note": "A second tune takes flight in three broad arcs. Listen for the bowed answer below it."
+      },
+      {
+        "name": "The Argument",
+        "start": 220,
+        "scores": [
+          94,
+          95,
+          31,
+          35,
+          99
+        ],
+        "note": "Glass and a torn bass pass the same question back and forth. Their replies get shorter."
+      },
+      {
+        "name": "A Room of Mirrors",
+        "start": 275,
+        "scores": [
+          35,
+          29,
+          89,
+          87,
+          40
+        ],
+        "note": "The steps belong to the left hand. The right hand takes liberties with the clock."
+      },
+      {
+        "name": "Counterweight",
+        "start": 335,
+        "scores": [
+          85,
+          84,
+          52,
+          54,
+          96
+        ],
+        "note": "A bar loses an eighth note, the next gives it back. The kick keeps walking."
+      },
+      {
+        "name": "Three Clocks",
+        "start": 395,
+        "scores": [
+          91,
+          88,
+          42,
+          42,
+          98
+        ],
+        "note": "Count three eighths with the glass, five with the bass and four quarter notes with the drums."
+      },
+      {
+        "name": "One Credit",
+        "start": 455,
+        "scores": [
+          100,
+          100,
+          21,
+          20,
+          200
+        ],
+        "note": "Five meters in rotation. Follow the sustained voice through the moving gaps."
+      },
+      {
+        "name": "Vanishing Point",
+        "start": 515,
+        "scores": [
+          45,
+          51,
+          92,
+          94,
+          64
+        ],
+        "note": "The leap turns upside down. One instrument at a time gives up its place."
+      },
+      {
+        "name": "All the Hours",
+        "start": 600,
+        "scores": [
+          96,
+          100,
+          90,
+          78,
+          58
+        ],
+        "note": "The first five notes finally get the whole sky. Listen for the second tune underneath."
+      },
+      {
+        "name": "Proof by Light",
+        "start": 672,
+        "scores": [
+          23,
+          28,
+          100,
+          100,
+          27
+        ],
+        "note": "Let the last echoes finish counting."
+      }
+    ]
+  },
+  {
+    "slug": "we-are-still-here",
+    "title": "We Are Still Here",
+    "accent": "Here",
+    "key": "D minor",
+    "tempo": "Rubato",
+    "edition": "Main menu · I",
+    "description": "A piano plays in an empty square. By the time the bells return, the melody has found its way into D major.",
+    "artwork": "A low sun lights a broken bridge beneath a flock of birds.",
+    "duration": 217.857125,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "An empty square",
+        "start": 0.0,
+        "scores": [
+          10,
+          15,
+          0,
+          72,
+          20
+        ],
+        "note": "Give the first piano note the whole square. Listen for the end of its echo."
+      },
+      {
+        "name": "The road home",
+        "start": 29.2123,
+        "scores": [
+          21,
+          25,
+          3,
+          66,
+          22
+        ],
+        "note": "The gaps between the notes start to feel like footsteps."
+      },
+      {
+        "name": "Names in the stone",
+        "start": 56.4634,
+        "scores": [
+          17,
+          27,
+          2,
+          82,
+          29
+        ],
+        "note": "Hold through the lower answer. Let the melody go on ahead."
+      },
+      {
+        "name": "One hand, then another",
+        "start": 82.44726,
+        "scores": [
+          28,
+          35,
+          8,
+          78,
+          31
+        ],
+        "note": "Follow the second voice as it picks up the weight of the first."
+      },
+      {
+        "name": "The climb",
+        "start": 108.94332,
+        "scores": [
+          36,
+          46,
+          14,
+          66,
+          33
+        ],
+        "note": "The opening line comes back. This time the bass climbs underneath it."
+      },
+      {
+        "name": "We are still here",
+        "start": 133.88366,
+        "scores": [
+          44,
+          53,
+          22,
+          84,
+          29
+        ],
+        "note": "Take the long notes in pairs. The tune finally has company."
+      },
+      {
+        "name": "Bells without a tower",
+        "start": 158.36338,
+        "scores": [
+          24,
+          37,
+          8,
+          87,
+          26
+        ],
+        "note": "Let the high notes ring across the open space."
+      },
+      {
+        "name": "A place to begin",
+        "start": 185.38153,
+        "scores": [
+          16,
+          24,
+          2,
+          96,
+          17
+        ],
+        "note": "Listen for the change from F to F sharp. The last eight bars leave the road open."
+      }
+    ]
+  },
+  {
+    "slug": "leave-a-light-on",
+    "title": "Leave a Light On",
+    "accent": "Light On",
+    "key": "E minor",
+    "tempo": "3/4",
+    "edition": "Main menu · II",
+    "description": "A little piano call goes out into the snow. Someone on the other side of the valley answers.",
+    "artwork": "A crystal glows in a blue, snowbound sanctuary.",
+    "duration": 171.972458,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "A candle",
+        "start": 0.0,
+        "scores": [
+          8,
+          14,
+          0,
+          81,
+          18
+        ],
+        "note": "Follow the small pool of light around the piano."
+      },
+      {
+        "name": "The answer",
+        "start": 22.498462,
+        "scores": [
+          13,
+          21,
+          0,
+          84,
+          27
+        ],
+        "note": "Leave room after the call. The answer comes from much farther away."
+      },
+      {
+        "name": "Through the village",
+        "start": 43.344756,
+        "scores": [
+          24,
+          31,
+          4,
+          75,
+          24
+        ],
+        "note": "Count in threes as the lights go by."
+      },
+      {
+        "name": "Far from home",
+        "start": 62.614794,
+        "scores": [
+          19,
+          26,
+          1,
+          88,
+          34
+        ],
+        "note": "Keep the low note under your foot while the tune drifts away."
+      },
+      {
+        "name": "Someone at the door",
+        "start": 82.14361,
+        "scores": [
+          15,
+          24,
+          3,
+          83,
+          32
+        ],
+        "note": "Wait for the reply before taking the next step."
+      },
+      {
+        "name": "Running through snow",
+        "start": 104.746363,
+        "scores": [
+          39,
+          47,
+          11,
+          64,
+          37
+        ],
+        "note": "A quicker crossing. Let the first beat carry you through the other two."
+      },
+      {
+        "name": "The whole sky",
+        "start": 123.206218,
+        "scores": [
+          31,
+          42,
+          14,
+          91,
+          27
+        ],
+        "note": "The glass doubles the piano line all the way across the sky."
+      },
+      {
+        "name": "Leave a light on",
+        "start": 145.044171,
+        "scores": [
+          10,
+          18,
+          0,
+          97,
+          19
+        ],
+        "note": "Hold the last light until the first candle comes back into view."
+      }
+    ]
+  },
+  {
+    "slug": "vector-lock",
+    "title": "Vector Lock",
+    "accent": "Lock",
+    "key": "G minor",
+    "tempo": "150 BPM",
+    "edition": "Stage select",
+    "description": "Four notes, a syncopated bass and a sky full of possible routes.",
+    "artwork": "A small spacecraft at the centre of a luminous selection dial.",
+    "duration": 38.4,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "On the grid",
+        "start": 0.0,
+        "scores": [
+          62,
+          69,
+          18,
+          38,
+          49
+        ],
+        "note": "Lock onto the bass. The four high notes are your flight call."
+      },
+      {
+        "name": "Wind check",
+        "start": 12.8,
+        "scores": [
+          72,
+          78,
+          29,
+          32,
+          66
+        ],
+        "note": "Catch the offbeats between the turns of the dial."
+      },
+      {
+        "name": "Clear to fly",
+        "start": 25.6,
+        "scores": [
+          77,
+          87,
+          41,
+          43,
+          71
+        ],
+        "note": "Pick a route and wait for the next downbeat to launch."
+      }
+    ]
+  },
+  {
+    "slug": "cloudbreak-riot",
+    "title": "Cloudbreak Riot",
+    "accent": "Riot",
+    "key": "G minor",
+    "tempo": "180 BPM",
+    "edition": "Stage 01 · Azure Port",
+    "description": "The stage select call breaks loose at 180 BPM. Crossfire folds the rhythm in half before one last run above the storm.",
+    "artwork": "A pixel spacecraft weaving through bright arcs over Azure Port.",
+    "duration": 128.0,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "Scramble",
+        "start": 0.0,
+        "scores": [
+          82,
+          91,
+          41,
+          20,
+          70
+        ],
+        "note": "Straight off the runway. Pick up the quick pulse beneath the lead."
+      },
+      {
+        "name": "Canal run",
+        "start": 10.666667,
+        "scores": [
+          86,
+          90,
+          38,
+          22,
+          74
+        ],
+        "note": "The four notes from Vector Lock are back, riding a new bass line."
+      },
+      {
+        "name": "Needlepoint",
+        "start": 21.333333,
+        "scores": [
+          90,
+          95,
+          32,
+          17,
+          81
+        ],
+        "note": "Follow the bright points between the longer notes."
+      },
+      {
+        "name": "Updraft",
+        "start": 32.0,
+        "scores": [
+          79,
+          88,
+          54,
+          36,
+          63
+        ],
+        "note": "Ride the climb and land on the first beat above the clouds."
+      },
+      {
+        "name": "Cloudbreak",
+        "start": 42.666667,
+        "scores": [
+          94,
+          97,
+          74,
+          40,
+          72
+        ],
+        "note": "The lead opens into octaves. Take the widest steps here."
+      },
+      {
+        "name": "Sunward",
+        "start": 53.333333,
+        "scores": [
+          88,
+          94,
+          63,
+          44,
+          67
+        ],
+        "note": "Listen for the second voice flying a third away."
+      },
+      {
+        "name": "Into the eye",
+        "start": 64.0,
+        "scores": [
+          56,
+          78,
+          33,
+          76,
+          79
+        ],
+        "note": "The drums drop to half time. Hold steady while the upper line keeps moving."
+      },
+      {
+        "name": "Crossfire",
+        "start": 74.666667,
+        "scores": [
+          98,
+          100,
+          82,
+          33,
+          100
+        ],
+        "note": "The accents regroup across two bars. Find the bass again on the far side."
+      },
+      {
+        "name": "Mirror flight",
+        "start": 85.333333,
+        "scores": [
+          89,
+          94,
+          48,
+          35,
+          87
+        ],
+        "note": "Follow the answering phrase back through the gap."
+      },
+      {
+        "name": "Second wind",
+        "start": 96.0,
+        "scores": [
+          93,
+          98,
+          66,
+          28,
+          79
+        ],
+        "note": "One more climb. Save a little speed for the last wave."
+      },
+      {
+        "name": "Above the storm",
+        "start": 106.666667,
+        "scores": [
+          96,
+          99,
+          68,
+          31,
+          84
+        ],
+        "note": "A last swarm of little targets before the sky clears."
+      },
+      {
+        "name": "Over the edge",
+        "start": 117.333333,
+        "scores": [
+          61,
+          79,
+          29,
+          65,
+          54
+        ],
+        "note": "Breathe for eight bars. Scramble is already waiting around the corner."
+      }
+    ]
   }
 ]

@@ -1,0 +1,43 @@
+[
+  {
+    "title": "The Hundredth Hour",
+    "format": "EP + Side B",
+    "description": "For the days you wish had a hundred hours. Six electronic pieces share a five-note melody. Europa Waltz brings the band back for one last dance.",
+    "slugs": [
+      "the-hundredth-hour",
+      "no-dawn-on-europa",
+      "event-horizon",
+      "cathedral-of-silence",
+      "escape-velocity",
+      "the-last-star",
+      "europa-waltz"
+    ],
+    "bonus": "europa-waltz"
+  },
+  {
+    "title": "The Geometry of Time",
+    "format": "Suite",
+    "description": "Twelve movements in twelve minutes. Follow the changing time signatures from First Principle to Proof by Light.",
+    "slugs": [
+      "the-geometry-of-time"
+    ]
+  },
+  {
+    "title": "Arena",
+    "format": "Menu themes",
+    "description": "Two pieces for a new game. The first begins among ruins. The second starts with a single candle.",
+    "slugs": [
+      "we-are-still-here",
+      "leave-a-light-on"
+    ]
+  },
+  {
+    "title": "Cirrus Nine",
+    "format": "Arcade",
+    "description": "Pick a ship, take off over Azure Port and chase the storm.",
+    "slugs": [
+      "vector-lock",
+      "cloudbreak-riot"
+    ]
+  }
+]

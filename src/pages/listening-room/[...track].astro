@@ -1,19 +1,22 @@
 ---
-import album from "../../../data/album.json";
+import releases from "../../../data/releases.json";
 import TrackPlayer from "../../components/TrackPlayer.astro";
 import profile from "../../../data/profile.json";
-import tracks from "../../../data/listening-room.json";
+import catalogue from "../../../data/listening-room.json";
 import "../../styles/listening-room.css";
 
 export function getStaticPaths() {
   return [
     { params: { track: undefined }, props: { index: 0 } },
-    ...tracks.map(({ slug }, index) => ({ params: { track: slug }, props: { index } })),
+    ...catalogue.map(({ slug }, index) => ({ params: { track: slug }, props: { index } })),
   ];
 }
 
-const { index } = Astro.props;
-const song = tracks[index];
+const song = catalogue[Astro.props.index];
+const album = releases.find(r => r.slugs.includes(song.slug))!;
+const tracks = album.slugs.map(slug => catalogue.find(t => t.slug === slug)!);
+const index = tracks.indexOf(song);
+const route = (slug: string) => "/listening-room/" + slug + "/";
 const number = (n: number) => String(n + 1).padStart(2, "0");
 const stamp = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const isAlbum = !Astro.params.track;
@@ -72,19 +75,27 @@ const mp3 = "/music/" + song.slug + ".mp3";
         </div>
       </header>
       <input id="share-url" aria-label="Track link" value={url.href} readonly hidden />
-      <section class="album" aria-label="EP">
+      <nav class="shelf" aria-label="Releases">
+        {releases.map(r => (
+          <a href={route(r.slugs[0])} aria-current={r === album ? "true" : undefined}>
+            <img src={"/music/" + r.slugs[0] + ".jpg"} width="60" height="60" alt="" />
+            <span><small>{r.format}</small>{r.title}</span>
+          </a>
+        ))}
+      </nav>
+      <section class="album" aria-label={album.title}>
         <div class="album-heading">
-          <a href="/listening-room/">{album.title} <span>{album.format}</span></a>
-          <span class="runtime">{tracks.length} tracks &nbsp; · &nbsp; {stamp(Math.round(length))}</span>
+          <a href={route(album.slugs[0])}>{album.title}</a>
+          <span class="runtime">{tracks.length === 1 ? song.chapters.length + " chapters" : tracks.length + " tracks"} &nbsp; · &nbsp; {stamp(Math.round(length))}</span>
         </div>
-        <nav class="catalogue" aria-label="Tracks">
+        <nav class:list={["catalogue", {compact: tracks.length <= 3}]} style={{"--count": tracks.length}} aria-label="Tracks">
           {tracks.map((item, i) => (
             <a href={"/listening-room/" + item.slug + "/"} aria-current={index === i ? "page" : undefined}
-               data-title={item.title} data-audio={"/music/" + item.slug + ".mp3"}
+               class:list={[{bonus: album.bonus === item.slug}]} data-title={item.title} data-audio={"/music/" + item.slug + ".mp3"}
                aria-label={number(i) + " " + item.title + ", " + stamp(item.duration)}>
               <img src={"/music/" + item.slug + ".jpg"} width="56" height="56" alt="" />
               <span class="track-info">
-                <span class="mono">{number(i)} &nbsp; {stamp(item.duration)}</span>
+                <span class="mono">{item.slug === album.bonus ? "Side B" : number(i)} &nbsp; {stamp(item.duration)}</span>
                 <span class="track-name">{item.title}</span>
               </span>
             </a>
@@ -98,6 +109,9 @@ const mp3 = "/music/" + song.slug + ".mp3";
       {tracks.map((item, i) => i !== index && (
         <template data-index={i}><TrackPlayer song={item} /></template>
       ))}
+      {album.slugs.includes("we-are-still-here") && (
+        <p class="credits">Arena uses repitched and mixed samples from <a href="https://sfzinstruments.github.io/pianos/salamander/">Salamander Grand Piano V3</a> by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 CE</a> by Versilian Studios (CC0).</p>
+      )}
       <footer>
         <small>{song.format}</small>
         <small><a href="/">{profile.shortName.toUpperCase()}</a></small>

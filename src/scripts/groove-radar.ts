@@ -24,7 +24,7 @@ const point = (i: number, r: number) => [
   260 + r * Math.sin(i * Math.PI * 0.4),
   269 - r * Math.cos(i * Math.PI * 0.4),
 ];
-const points = (values: number[]) => order.map((a, i) => point(i, values[a] * 1.64).join(",")).join(" ");
+const points = (values: number[]) => order.map((a, i) => point(i, Math.min(100, values[a]) * 1.64).join(",")).join(" ");
 
 function buildChart() {
   const grid = element("#grid");
@@ -83,7 +83,7 @@ function buildChart() {
     const shape = points(values);
     for (const selector of ["#shape", "#aura"]) element(selector).setAttribute("points", shape);
     vertices.forEach(({ axis, dot }, i) => {
-      const [x, y] = point(i, values[axis] * 1.64);
+      const [x, y] = point(i, Math.min(100, values[axis]) * 1.64);
       dot.setAttribute("cx", String(x));
       dot.setAttribute("cy", String(y));
       dot.setAttribute("visibility", values[axis] ? "visible" : "hidden");
@@ -92,7 +92,7 @@ function buildChart() {
   return (values: number[]) => {
     for (const { axis, amount, badge } of vertices) {
       amount.textContent = String(values[axis]);
-      badge.textContent = values[axis] === 100 ? "MAX" : "";
+      badge.textContent = values[axis] > 100 ? "×2" : values[axis] === 100 ? "MAX" : "";
     }
     cancelAnimationFrame(frame);
     if (!rendered || matchMedia("(prefers-reduced-motion: reduce)").matches) return polygon(values);
