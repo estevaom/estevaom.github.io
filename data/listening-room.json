@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "no-dawn-on-europa",
+    "title": "No Dawn on Europa",
+    "accent": "on Europa",
+    "edition": "Fracture Edition",
+    "description": "Five notes travel through eight chapters of electronic music, from the first light of Penumbra to the last echoes of Afterglow.",
+    "artwork": "An icy mountain range beneath a black eclipse with a thin blue rim and a point of warm light.",
+    "key": "F♯ minor",
+    "tempo": "96 → 112 BPM",
+    "duration": 337.428571,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      { "name": "Penumbra", "start": 0 },
+      { "name": "Gravity well", "start": 40 },
+      { "name": "The signal", "start": 80 },
+      { "name": "Totality", "start": 140 },
+      { "name": "Under the ice", "start": 160 },
+      { "name": "Perijove", "start": 228.571429 },
+      { "name": "Fracture", "start": 262.857143 },
+      { "name": "Afterglow", "start": 314.285714 }
+    ]
+  }
+]

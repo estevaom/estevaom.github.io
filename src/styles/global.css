@@ -133,6 +133,11 @@ h1 em { color: var(--gold-soft); font-weight: 300; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 8px 14px; border-radius: 8px; background: var(--gold); color: #0b1640; font-weight: 600; text-decoration: none; }
 .skip:focus { top: 12px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media screen and (max-width: 370px) {
+  .topbar nav { gap: 7px; }
+  .topbar nav a { font-size: 0.73rem; }
+}
+
 .print-only { display: none; }
 
 /* The same page, printed, is the CV: one clean A4 document, no painting */
