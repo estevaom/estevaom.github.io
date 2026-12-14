@@ -824,7 +824,7 @@ audio {
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0,1fr));
+  grid-template-columns: repeat(6, minmax(0,1fr));
   gap: 12px;
   padding-top: 16px;
 }
@@ -868,7 +868,7 @@ audio {
 .clock .lit {background:var(--coral);color:#081420}
 @media (max-width: 1050px) {
   .shelf a {font-size:13px;gap:7px}
-  .shelf {gap:6px}
+  .shelf {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .catalogue:not(.compact) img {width:30px}
 }
 @media (max-width: 820px) {

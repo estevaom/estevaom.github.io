@@ -47,5 +47,13 @@
     "slugs": [
       "lord-magus-is-dead"
     ]
+  },
+  {
+    "title": "Lazy Witches",
+    "format": "Single",
+    "description": "Three witches, three full bags and one last glittering cave. Can a promise of free soup get the whole party home?",
+    "slugs": [
+      "one-more"
+    ]
   }
 ]
