@@ -7,13 +7,19 @@ import catalogue from "../../../data/listening-room.json";
 import "../../styles/listening-room.css";
 
 export function getStaticPaths() {
+  const single = catalogue.findIndex(song => song.slug === "one-more");
   return [
     { params: { track: undefined }, props: { index: 0 } },
     ...catalogue.map(({ slug }, index) => ({ params: { track: slug }, props: { index } })),
+    ...["video", "lyrics"].map(mode => ({
+      params: { track: "one-more/" + mode }, props: { index: single, mode }
+    })),
   ];
 }
 
 const song = catalogue[Astro.props.index];
+const modes = song.slug === "one-more" ? ["Groove Radar", "Video", "Lyrics"] : [];
+const mode = "mode" in Astro.props ? Astro.props.mode : "radar";
 const album = releases.find(r => r.slugs.includes(song.slug))!;
 const tracks = album.slugs.map(slug => catalogue.find(t => t.slug === slug)!);
 const index = tracks.indexOf(song);
@@ -23,7 +29,8 @@ const stamp = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60
 const isAlbum = !Astro.params.track;
 const length = tracks.reduce((sum, t) => sum + t.duration, 0);
 const description = isAlbum ? album.description : song.description;
-const title = (isAlbum ? album.title + " EP" : song.title) + " · Listening Room · " + profile.shortName;
+const view = modes.find(label => label.toLowerCase() === mode);
+const title = [isAlbum ? album.title + " EP" : song.title, view, "Listening Room", profile.shortName].filter(Boolean).join(" · ");
 const url = new URL(Astro.url.pathname, Astro.site);
 const cover = "/music/" + song.slug + ".jpg";
 const mp3 = "/music/" + song.slug + ".mp3";
@@ -89,7 +96,16 @@ const mp3 = "/music/" + song.slug + ".mp3";
           <a href={route(album.slugs[0])}>{album.title}</a>
           <span class="runtime">{tracks.length === 1 ? song.chapters.length + " chapters" : tracks.length + " tracks"} &nbsp; · &nbsp; {stamp(Math.round(length))}</span>
         </div>
-        <nav class:list={["catalogue", {compact: tracks.length <= 3}]} style={{"--count": tracks.length}} aria-label="Tracks">
+        {modes.length > 0 && (
+          <nav class="song-views" aria-label="Listening modes">
+            {modes.map((label, i) => {
+              const key = i ? label.toLowerCase() : "radar";
+              return <a href={route(song.slug) + (i ? key + "/" : "")} data-mode={key}
+                aria-current={key === mode ? "page" : undefined}>{label}</a>;
+            })}
+          </nav>
+        )}
+        <nav hidden={modes.length > 0} class:list={["catalogue", {compact: tracks.length <= 3}]} style={{"--count": tracks.length}} aria-label="Tracks">
           {tracks.map((item, i) => (
             <a href={"/listening-room/" + item.slug + "/"} aria-current={index === i ? "page" : undefined}
                class:list={[{bonus: album.bonus === item.slug}]} data-title={item.title} data-audio={"/music/" + item.slug + ".mp3"}
@@ -104,7 +120,7 @@ const mp3 = "/music/" + song.slug + ".mp3";
         </nav>
       </section>
       <audio id="track" controls preload="metadata" src={mp3}></audio>
-      <div id="record" data-index={index} data-album={album.title}>
+      <div id="record" data-index={index} data-album={album.title} data-mode={mode}>
         <TrackPlayer song={song} />
       </div>
       {tracks.map((item, i) => i !== index && (

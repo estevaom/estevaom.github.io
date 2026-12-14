@@ -1,5 +1,6 @@
 import { setupClock } from "./score-clock";
 import { setupRadar } from "./groove-radar";
+import { setupPerformance } from "./performance";
 const audio = document.querySelector<HTMLAudioElement>("#track")!;
 const copy = document.querySelector<HTMLButtonElement>("#copy")!;
 const link = document.querySelector<HTMLInputElement>("#share-url")!;
@@ -60,6 +61,7 @@ entries.forEach((entry, i) => {
   };
 });
 window.addEventListener("popstate", () => {
+  if (entries.length === 1) return;
   const next = entries.findIndex((a) => a.pathname === location.pathname);
   const target = next < 0 ? 0 : next;
   if (target !== index || new URL(link.value).pathname !== location.pathname)
@@ -71,21 +73,26 @@ function mount(playNow: boolean) {
   const ctx = wave.getContext("2d")!;
   const play = document.querySelector<HTMLButtonElement>("#play")!;
   const loop = document.querySelector<HTMLButtonElement>("#loop")!;
+  const loopSong = document.querySelector<HTMLButtonElement>("#loop-song")!;
   const position = document.querySelector("#pos")!;
   const error = document.querySelector("#err")!;
   const chapters = Array.from(document.querySelectorAll<HTMLButtonElement>(".cue"));
   const clock = setupClock();
   const showChapter = setupRadar(chapters);
+  const performance = document.querySelector(".song-views")
+    ? setupPerformance(audio, link, toggle, seek, start)
+    : null;
   const starts = chapters.map((button) => Number(button.dataset.start));
   const duration = Number(wave.dataset.duration);
   const peaks: number[] = JSON.parse(wave.dataset.peaks!);
   let current = 0;
-  let repeat = false;
+  let repeat: "section" | "song" | null = null;
   let frame = 0;
 
   function draw() {
     const time = audio.currentTime;
     clock(time);
+    performance?.draw(time);
     const index = starts.reduce((last, start, i) => (time >= start - 0.0001 ? i : last), 0);
     if (index !== current || !chapters[current].hasAttribute("aria-current")) {
       chapters[current].removeAttribute("aria-current");
@@ -145,11 +152,12 @@ function mount(playNow: boolean) {
     else audio.pause();
   }
   function tick() {
-    if (repeat && audio.currentTime >= starts[current + 1]) seek(starts[current]);
+    if (repeat === "section" && audio.currentTime >= starts[current + 1]) seek(starts[current]);
     draw();
     if (!audio.paused) frame = requestAnimationFrame(tick);
   }
   function transport() {
+    performance?.playback();
     play.setAttribute("aria-label", audio.paused ? "Play" : "Pause");
     play
       .querySelector("path")!
@@ -165,11 +173,15 @@ function mount(playNow: boolean) {
   chapters.forEach((button, i) => {
     button.onclick = () => seek(starts[i]);
   });
-  loop.onclick = () => {
-    repeat = !repeat;
-    loop.setAttribute("aria-pressed", String(repeat));
-    loop.classList.toggle("on", repeat);
-  };
+  function toggleRepeat(mode: "section" | "song") {
+    repeat = repeat === mode ? null : mode;
+    // Native repeat keeps playing when the browser suspends animation frames.
+    audio.loop = repeat === "song";
+    loop.setAttribute("aria-pressed", String(repeat === "section"));
+    loopSong.setAttribute("aria-pressed", String(audio.loop));
+  }
+  loop.onclick = () => toggleRepeat("section");
+  loopSong.onclick = () => toggleRepeat("song");
   wave.onclick = (event) => seek((duration * event.offsetX) / wave.clientWidth);
   wave.onkeydown = (event) => {
     const keys: Record<string, number> = {
@@ -195,7 +207,7 @@ function mount(playNow: boolean) {
   };
   audio.onplay = audio.onpause = transport;
   audio.onended = () => {
-    if (repeat) go(current);
+    if (repeat === "section") go(current);
     else if (index + 1 < entries.length) change(index + 1, true, "replace");
     else draw();
   };
@@ -233,6 +245,7 @@ function mount(playNow: boolean) {
   if (playNow) start();
   return () => {
     cancelAnimationFrame(frame);
+    audio.loop = false;
     audio.onplay = audio.onpause = audio.onended = audio.onseeked = audio.onloadedmetadata = null;
   };
 }
