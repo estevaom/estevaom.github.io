@@ -1657,5 +1657,199 @@
         "note": "Let the final “Welcome home” hang in the air after the drums stop."
       }
     ]
+  },
+  {
+    "slug": "sagittarius-a-star",
+    "title": "Sagittarius A*",
+    "accent": "A*",
+    "key": "B minor → E♭ major",
+    "tempo": "96 → 120 BPM",
+    "edition": "Heliopause · Game music",
+    "description": "Five minutes toward the black hole at the centre of the Milky Way. One high note holds still for four and a half of them. Stay until it moves.",
+    "artwork": "Gold threads fall into a black hole ringed with fire, in a violet sky full of stars.",
+    "duration": 306,
+    "format": "48 kHz / 320 kbps",
+    "chapters": [
+      {
+        "name": "Leaving",
+        "start": 0,
+        "scores": [
+          4,
+          6,
+          0,
+          97,
+          8
+        ],
+        "note": "One low note, wide strings and a high F sharp. Remember that high note. It is a star, and it holds still for four and a half minutes."
+      },
+      {
+        "name": "The floor opens",
+        "start": 40.0,
+        "scores": [
+          12,
+          20,
+          3,
+          90,
+          24
+        ],
+        "note": "The bass slides down and drops away. Bits of ice begin to turn around you, each on its own orbit."
+      },
+      {
+        "name": "Oort cloud",
+        "start": 60.0,
+        "scores": [
+          42,
+          55,
+          28,
+          52,
+          78
+        ],
+        "note": "The first drum, at last, and it limps. Step on the gaps as well as the hits."
+      },
+      {
+        "name": "The pull",
+        "start": 80.0,
+        "scores": [
+          54,
+          62,
+          34,
+          50,
+          66
+        ],
+        "note": "Every phrase of the tune starts on the star and is dragged lower than the last. The fourth one gets away."
+      },
+      {
+        "name": "Second voice",
+        "start": 100.0,
+        "scores": [
+          60,
+          68,
+          38,
+          46,
+          62
+        ],
+        "note": "A low voice climbs while the tune falls. Follow whichever one you like."
+      },
+      {
+        "name": "The last stars we know",
+        "start": 120.0,
+        "scores": [
+          66,
+          74,
+          52,
+          48,
+          58
+        ],
+        "note": "The bass goes up for once. Old brass takes the tune over the top."
+      },
+      {
+        "name": "Chased",
+        "start": 140.0,
+        "scores": [
+          72,
+          79,
+          48,
+          38,
+          71
+        ],
+        "note": "The tune has company: its own echo, one bar late and an octave down."
+      },
+      {
+        "name": "Between the arms",
+        "start": 160.0,
+        "scores": [
+          8,
+          14,
+          0,
+          93,
+          22
+        ],
+        "note": "Everything below you goes out at once. A four-note call from home comes through on the radio, twice."
+      },
+      {
+        "name": "Something has hold of us",
+        "start": 170.0,
+        "scores": [
+          38,
+          57,
+          12,
+          61,
+          55
+        ],
+        "note": "A small pulse starts, and it is getting faster. So are you."
+      },
+      {
+        "name": "Falling",
+        "start": 187.8515,
+        "scores": [
+          78,
+          82,
+          60,
+          28,
+          34
+        ],
+        "note": "The limp is gone. This close to the hole, even the ice falls into line."
+      },
+      {
+        "name": "The pull, closer",
+        "start": 203.8515,
+        "scores": [
+          80,
+          84,
+          63,
+          35,
+          36
+        ],
+        "note": "The same tune, four half steps higher, over a beat that has stopped arguing."
+      },
+      {
+        "name": "The ring of light",
+        "start": 219.8515,
+        "scores": [
+          84,
+          88,
+          76,
+          37,
+          40
+        ],
+        "note": "Brass and strings climb together. The top of the climb is the star itself."
+      },
+      {
+        "name": "Two clocks",
+        "start": 235.8515,
+        "scores": [
+          88,
+          91,
+          70,
+          44,
+          64
+        ],
+        "note": "The tune plays at half speed above and full speed below. Pick a clock."
+      },
+      {
+        "name": "The spiral",
+        "start": 259.8515,
+        "scores": [
+          96,
+          100,
+          68,
+          20,
+          97
+        ],
+        "note": "The beat speeds up along the curve of two black holes merging, until it is no longer a beat but a note."
+      },
+      {
+        "name": "The star moves",
+        "start": 270.0,
+        "scores": [
+          6,
+          10,
+          0,
+          99,
+          14
+        ],
+        "note": "The note you have been holding since the first second finally moves, by a half step. Stay until the end."
+      }
+    ]
   }
 ]

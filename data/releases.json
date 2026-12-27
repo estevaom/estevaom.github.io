@@ -55,5 +55,13 @@
     "slugs": [
       "one-more"
     ]
+  },
+  {
+    "title": "Heliopause",
+    "format": "Game music",
+    "description": "Music for a vertical shooter that leaves the solar system and keeps going. This is its first finished song.",
+    "slugs": [
+      "sagittarius-a-star"
+    ]
   }
 ]
